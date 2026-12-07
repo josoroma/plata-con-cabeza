@@ -1139,7 +1139,7 @@ export const SCAM_ROUNDS: VerdictRound[] = [
     lines: [],
     truth: false,
     explanation:
-      'Identificar al cliente es una obligación de las plataformas, también en Costa Rica desde la Ley 10.961. Lo que conviene revisar es que la aplicación o el dominio sean los oficiales.',
+      'Identificar al cliente es una obligación de las plataformas, también en Costa Rica desde la Ley 10961. Lo que conviene revisar es que la aplicación o el dominio sean los oficiales.',
   },
   {
     id: 's4',
@@ -1294,7 +1294,7 @@ export const KEY_POINTS: string[] = [
   'Quien tiene la llave privada tiene las monedas. En una plataforma, las llaves son de la plataforma y usted tiene un saldo.',
   'El precio ha caído más del 65% cinco veces desde 2013. Las tres caídas mayores al 75% tardaron entre 2,3 y 3,2 años en recuperarse.',
   'Comprar por partes baja el precio promedio, pero no evita perder: los planes mensuales iniciados desde 2023 están en negativo al 6 de diciembre de 2026.',
-  'En Costa Rica las criptomonedas no son moneda de curso legal ni están prohibidas. La Ley 10.961 exige a las plataformas inscribirse ante la SUGEF para prevenir el lavado, y no protege al inversionista.',
+  'En Costa Rica las criptomonedas no son moneda de curso legal ni están prohibidas. La Ley 10961 exige a las plataformas inscribirse ante la SUGEF para prevenir el lavado, y no protege al inversionista.',
   'Rendimiento garantizado, urgencia, alguien que pide su frase semilla o un pago para liberar un retiro: cualquiera de esas señales basta para detenerse.',
 ]
 
@@ -1374,7 +1374,7 @@ export const QUIZ: QuizQuestion[] = [
   },
   {
     id: 'q5',
-    prompt: 'Al 6 de diciembre de 2026, la Ley 10.961 de Costa Rica:',
+    prompt: 'Al 6 de diciembre de 2026, la Ley 10961 de Costa Rica:',
     options: [
       { id: 'a', text: 'Convierte a bitcoin en moneda de curso legal.' },
       { id: 'b', text: 'Prohíbe comprar criptomonedas.' },

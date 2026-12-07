@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://josoroma.github.io/plata-con-cabeza/"><strong>Open the course</strong></a>
   ·
-  <a href="#the-twelve-lessons">Lessons</a>
+  <a href="#the-seventeen-lessons">Lessons</a>
   ·
   <a href="#how-it-works">How it works</a>
   ·
@@ -36,7 +36,7 @@
 
 <p align="center">
   <a href="https://josoroma.github.io/plata-con-cabeza/">
-    <img src=".github/assets/home.webp" alt="Home page of Plata con cabeza: twelve lessons, 255 dated sources and 159 glossary terms" width="880">
+    <img src=".github/assets/home.webp" alt="Home page of Plata con cabeza: seventeen lessons, 472 dated sources and 226 glossary terms" width="880">
   </a>
 </p>
 
@@ -46,9 +46,11 @@ People in Costa Rica earn in colones, often save in dollars, and have two ways i
 
 Plata con cabeza is a free course in Spanish, written for Costa Rica. Each lesson explains how an option works, what it costs and how people lose money with it, then hands the reader a lab to try it. It never says what to buy.
 
-|   12    |          ~7 h           |                       107                       |                   255                   |      159       |                  61                  |
+The last part goes past the basics of trading: the strategies with decades of evidence and what costs leave of them, how to test a rule without fooling yourself, and how to automate it with a bot or an AI agent while a person approves every order.
+
+|   17    |          ~10 h          |                       154                       |                   472                   |      226       |                  86                  |
 | :-----: | :---------------------: | :---------------------------------------------: | :-------------------------------------: | :------------: | :----------------------------------: |
-| lessons | of reading and practice | figures, 61 of them labs, simulators and drills | sources with publication and read dates | glossary terms | quiz questions, each with its reason |
+| lessons | of reading and practice | figures, 84 of them labs, simulators and drills | sources with publication and read dates | glossary terms | quiz questions, each with its reason |
 
 ## Learn by doing
 
@@ -77,26 +79,39 @@ Plata con cabeza is a free course in Spanish, written for Costa Rica. Each lesso
     <td><strong>Fee drag.</strong> Two funds on the same index, one charging 0.07% a year and the other 1.00%, compounded over thirty years.</td>
     <td><strong>Build a candle.</strong> Move the open, the close and the wicks, and the reading under the chart says who held control of the period.</td>
   </tr>
+  <tr>
+    <td><img src=".github/assets/bots.webp" alt="Simulator of a bot that repeats a purchase every ten seconds, with four controls to switch on and the hour's result"></td>
+    <td><img src=".github/assets/agentes.webp" alt="Harness designer for an AI research agent, with its pieces, brakes on orders, a broker mode and the risks each choice leaves open"></td>
+  </tr>
+  <tr>
+    <td><strong>Runaway bot.</strong> A bot forgets it already bought and repeats the order every ten seconds for an hour. Switch on a position cap, an order limit, a daily loss limit or a kill switch and see how much each one stops.</td>
+    <td><strong>Agent harness.</strong> Choose the pieces of a Claude Code research agent and the brakes on its orders, then read the files it would write and who ends up sending an order.</td>
+  </tr>
 </table>
 
-## The twelve lessons
+## The seventeen lessons
 
-| #   | Lección                           | What the reader practices                                                                                                     |
-| --- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 01  | Antes de invertir                 | Emergency fund, inflation and purchasing power, colones against dollars, compound growth and the cost of waiting              |
-| 02  | Invertir desde Costa Rica         | Who supervises what, which deposits are guaranteed, what foreign brokers say about residents, taxes, wire fees, US estate tax |
-| 03  | Mercados e índices                | How the S&P 500 and the Nasdaq-100 are built and weighted, their drawdowns, and how much the starting year matters            |
-| 04  | ETF: un mercado en un solo título | Arbitrage, fee drag, US against Irish domicile, reading a fact sheet, world, developed and emerging-market funds              |
-| 05  | Bonos y renta fija                | Price and yield, duration, the yield curve, credit ratings, inflation and after-tax returns                                   |
-| 06  | Armar un portafolio               | Stock and bond mix, correlation, rebalancing, currency exposure, costs and a written investment policy                        |
-| 07  | Velas japonesas                   | Building candles, changing the timeframe, exploring and drilling patterns, and what the research found about them             |
-| 08  | Análisis técnico                  | Moving averages, support and resistance, RSI, trend drills and the overfitting trap                                           |
-| 09  | Estrategias de trading            | Expectancy, trading costs, order types, strategy families and a written trading plan                                          |
-| 10  | Gestión de riesgo                 | Position sizing, stops, the maths of recovery, losing streaks, leverage and liquidation, the Kelly criterion                  |
-| 11  | Bitcoin y cripto                  | Supply, mining a block, keys and custody, price history, monthly buys, bitcoin in a 60/40 portfolio, rules in Costa Rica      |
-| 12  | Simulador de trading              | Paper trading on replayed markets, with a journal, missions and a debrief after each session                                  |
+| #   | Lección                             | What the reader practices                                                                                                                          |
+| --- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | Antes de invertir                   | Emergency fund, inflation and purchasing power, colones against dollars, compound growth and the cost of waiting                                   |
+| 02  | Invertir desde Costa Rica           | Who supervises what, which deposits are guaranteed, what foreign brokers say about residents, taxes, wire fees, US estate tax                      |
+| 03  | Mercados e índices                  | How the S&P 500 and the Nasdaq-100 are built and weighted, their drawdowns, and how much the starting year matters                                 |
+| 04  | ETF: un mercado en un solo título   | Arbitrage, fee drag, US against Irish domicile, reading a fact sheet, world, developed and emerging-market funds                                   |
+| 05  | Bonos y renta fija                  | Price and yield, duration, the yield curve, credit ratings, inflation and after-tax returns                                                        |
+| 06  | Armar un portafolio                 | Stock and bond mix, correlation, rebalancing, currency exposure, costs and a written investment policy                                             |
+| 07  | Velas japonesas                     | Building candles, changing the timeframe, exploring and drilling patterns, and what the research found about them                                  |
+| 08  | Análisis técnico                    | Moving averages, support and resistance, RSI, trend drills and the overfitting trap                                                                |
+| 09  | Estrategias de trading              | Expectancy, trading costs, order types, strategy families and a written trading plan                                                               |
+| 10  | Gestión de riesgo                   | Position sizing, stops, the maths of recovery, losing streaks, leverage and liquidation, the Kelly criterion                                       |
+| 11  | Bitcoin y cripto                    | Supply, mining a block, keys and custody, price history, monthly buys, bitcoin in a 60/40 portfolio, rules in Costa Rica                           |
+| 12  | Simulador de trading                | Paper trading on replayed markets, with a journal, missions and a debrief after each session                                                       |
+| 13  | Tendencia y momentum                | Time-series and cross-sectional momentum, a century of trend evidence, channel breakouts, volatility targeting and momentum crashes                |
+| 14  | Reversión, pares y primas           | Short-term reversal and its costs, pairs that stop converging, carry between colones and dollars, factor premiums and the factor zoo               |
+| 15  | Probar una estrategia sin engañarse | Backtest metrics, the best of many tries, data traps, turnover costs, walk-forward and bootstrap tests, years of track record                      |
+| 16  | Bots de trading                     | The parts of a bot, the APIs open to Costa Rica residents, a runaway-bot simulator, API-key permissions, stops in a flash crash, scams             |
+| 17  | IA y agentes                        | What machine learning and language models showed after costs, look-ahead contamination, a Claude harness designer, prompt injection, running costs |
 
-Every lesson ends with key points and a short quiz whose explanations teach even when the answer was right. Two reference pages tie the course together: [Fuentes](https://josoroma.github.io/plata-con-cabeza/fuentes/) lists all 255 sources and [Glosario](https://josoroma.github.io/plata-con-cabeza/glosario/) defines 159 terms.
+Every lesson ends with key points and a short quiz whose explanations teach even when the answer was right. Two reference pages tie the course together: [Fuentes](https://josoroma.github.io/plata-con-cabeza/fuentes/) lists all 472 sources and [Glosario](https://josoroma.github.io/plata-con-cabeza/glosario/) defines 226 terms.
 
 ## How it works
 
@@ -144,7 +159,7 @@ Every push to `main` runs [the Pages workflow](.github/workflows/pages.yml): it 
 
 ## Built with Claude Code
 
-The repository carries the harness used to write the course, so a new lesson follows the same rules as the first twelve. Open Claude Code in this folder and it loads them.
+The repository carries the harness used to write the course, so a new lesson follows the same rules as the existing seventeen. Open Claude Code in this folder and it loads them.
 
 | Path                     | What it holds                                                                                                             |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------- |

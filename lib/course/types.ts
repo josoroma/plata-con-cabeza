@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 
 import type { Source } from '@/lib/sources/types'
 
-export type PartId = 'bases' | 'mercados' | 'trading' | 'cripto' | 'practica'
+export type PartId =
+  'bases' | 'mercados' | 'trading' | 'cripto' | 'practica' | 'avanzadas'
 
 export type Level = 'Básico' | 'Intermedio' | 'Avanzado'
 

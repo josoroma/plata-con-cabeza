@@ -4,7 +4,7 @@ export const COURSE_TITLE = 'Plata con cabeza'
 export const COURSE_TAGLINE =
   'Curso interactivo para invertir y hacer trading desde Costa Rica'
 export const COURSE_DESCRIPTION =
-  'Un libro interactivo, hecho para Costa Rica, sobre ahorro, inversión y trading: índices, ETF, bonos, velas japonesas, gestión de riesgo y Bitcoin, con simuladores y fuentes fechadas.'
+  'Un libro interactivo, hecho para Costa Rica, sobre ahorro, inversión y trading: índices, ETF, bonos, velas japonesas, gestión de riesgo, Bitcoin, estrategias avanzadas y su automatización con bots e IA, con simuladores y fuentes fechadas.'
 /** The day the figures in the course were last checked (ISO). */
 export const COURSE_REVIEWED = '2026-12-06'
 
@@ -14,6 +14,7 @@ export const PARTS: Part[] = [
   { id: 'trading', label: 'Parte III', title: 'Trading' },
   { id: 'cripto', label: 'Parte IV', title: 'Cripto' },
   { id: 'practica', label: 'Práctica', title: 'Manos a la obra' },
+  { id: 'avanzadas', label: 'Parte V', title: 'Estrategias avanzadas' },
 ]
 
 export const LESSONS: Lesson[] = [
@@ -136,6 +137,56 @@ export const LESSONS: Lesson[] = [
       'Un mercado de práctica con plata de mentira para probar entradas, stops y tamaño de posición.',
     minutes: 20,
     level: 'Intermedio',
+  },
+  {
+    slug: 'tendencia-y-momentum',
+    number: '13',
+    part: 'avanzadas',
+    title: 'Tendencia y momentum',
+    summary:
+      'Comprar lo que viene subiendo tiene un siglo de evidencia, caídas bruscas y años planos. Cómo se mide, cómo se ajusta el tamaño y cómo se consigue desde Costa Rica.',
+    minutes: 35,
+    level: 'Avanzado',
+  },
+  {
+    slug: 'reversion-y-pares',
+    number: '14',
+    part: 'avanzadas',
+    title: 'Reversión, pares y primas',
+    summary:
+      'Apostar a que un precio vuelve, a que dos precios se reencuentran o a cobrar una prima: qué queda de cada idea después de los costos y de su publicación.',
+    minutes: 35,
+    level: 'Avanzado',
+  },
+  {
+    slug: 'backtesting',
+    number: '15',
+    part: 'avanzadas',
+    title: 'Probar una estrategia sin engañarse',
+    summary:
+      'Cuántos intentos fabrican un ganador falso, qué esconden los datos, cuánto cobran los costos y cuántos años hacen falta para creerle a un resultado.',
+    minutes: 35,
+    level: 'Avanzado',
+  },
+  {
+    slug: 'bots-de-trading',
+    number: '16',
+    part: 'avanzadas',
+    title: 'Bots de trading',
+    summary:
+      'Las piezas de un bot, las APIs abiertas a residentes de Costa Rica, los límites que evitan un desastre y las estafas que usan la palabra bot.',
+    minutes: 35,
+    level: 'Avanzado',
+  },
+  {
+    slug: 'ia-y-agentes',
+    number: '17',
+    part: 'avanzadas',
+    title: 'IA y agentes',
+    summary:
+      'Lo que la IA ha demostrado en los mercados, por qué sus pruebas se contaminan y cómo armar un harness con Claude en el que una persona aprueba cada orden.',
+    minutes: 40,
+    level: 'Avanzado',
   },
 ]
 

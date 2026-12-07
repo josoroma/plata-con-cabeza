@@ -25,7 +25,7 @@ export const CostaRicaSection = () => (
       <p>
         La Asamblea Legislativa aprobó en mayo de 2026 una reforma a la ley
         contra el lavado de dinero. Se publicó el 19 de junio de 2026 como Ley
-        10.961 y rige desde el 19 de setiembre de 2026.
+        10961 y rige desde el 19 de setiembre de 2026.
         <Cite source={SOURCES.LEY_10961_CONSORTIUM} /> Obliga a los proveedores
         de servicios de activos virtuales (<Term term={TERMS.PSAV}>PSAV</Term>)
         a inscribirse ante la SUGEF, identificar a sus clientes y reportar

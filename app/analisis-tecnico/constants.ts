@@ -495,30 +495,24 @@ export const BREADTHS: Breadth[] = [
 /**
  * SG Trend Index by period. Each figure comes from the press report cited in
  * the figure caption; the index provider's own page could not be opened.
+ * 2022 (secondary), 2024 and 2025 ("about") are quoted as approximate. The
+ * full 2023 figure is unresolved in the research notes and is left out.
  */
 export const TREND_INDEX: TrendIndexPeriod[] = [
   {
     id: '2022',
     label: '2022',
-    value: 0.273,
-    digits: 1,
-    isApproximate: false,
-    note: 'El mejor año del índice desde que empezó a calcularse, en 2000.',
-  },
-  {
-    id: '2023',
-    label: '2023',
-    value: -0.03,
+    value: 0.2735,
     digits: 0,
     isApproximate: true,
-    note: 'Pérdida cercana a 3%; otro reporte da 3,3%. La cifra no se pudo confirmar en la página del índice.',
+    note: 'El mejor año del índice desde que empezó a calcularse, en 2000.',
   },
   {
     id: '2024',
     label: '2024',
     value: 0.026,
     digits: 1,
-    isApproximate: false,
+    isApproximate: true,
     note: 'Año completo, según el reporte de julio de 2025.',
   },
   {
@@ -534,7 +528,7 @@ export const TREND_INDEX: TrendIndexPeriod[] = [
     label: '2025, año completo',
     value: 0.024,
     digits: 1,
-    isApproximate: false,
+    isApproximate: true,
     note: 'El segundo semestre recuperó la caída del primero.',
   },
   {
@@ -543,7 +537,7 @@ export const TREND_INDEX: TrendIndexPeriod[] = [
     value: 0.1115,
     digits: 2,
     isApproximate: false,
-    note: 'Estimación provisional, después de perder cerca de 2,85% en noviembre. Falta diciembre.',
+    note: 'Estimación provisional, después de perder 2,85% en lo que iba de noviembre. Falta el resto del año.',
   },
 ]
 
@@ -749,7 +743,7 @@ export const SOURCES = {
     url: 'https://econpapers.repec.org/RePEc:eee:jfinec:v:106:y:2012:i:3:p:473-491',
     published: '2012',
     accessed: '2026-12-06',
-    note: 'Dow Jones Industrial Average, datos diarios de 1897 a 2011.',
+    note: 'Resumen del artículo en EconPapers. Dow Jones Industrial Average, datos diarios de 1897 a 2011.',
   },
   OSLER_2000: {
     id: 'osler-2000',
@@ -781,7 +775,7 @@ export const SOURCES = {
     url: 'https://papers.ssrn.com/abstract=2089463',
     published: '2012',
     accessed: '2026-12-06',
-    note: '58 contratos de futuros y a plazo, de 1985 a 2009. Resultados antes de comisiones.',
+    note: '58 contratos de futuros y a plazo, con datos de 1965 a 2009; la cartera diversificada empieza en 1985. Resultados antes de comisiones.',
   },
   HURST_2017: {
     id: 'hurst-ooi-pedersen-2017',
@@ -821,17 +815,7 @@ export const SOURCES = {
     url: 'https://hedgeweek.com/news/trend-followers-turn-leaders-ctas-deliver-record-returns-2022',
     published: '2023-01-27',
     accessed: '2026-12-06',
-    note: 'Prensa especializada; el título es una descripción. Resultado del SG Trend Index en 2022.',
-  },
-  SG_TREND_2023: {
-    id: 'stonex-sg-trend-2023',
-    short: 'StoneX',
-    title: 'Fondos de tendencia: balance de 2023 y de enero de 2024',
-    publisher: 'StoneX',
-    url: 'https://www.stonex.com/en/insights/ctas-on-course-for-positive-january-returns/',
-    published: '2024-02',
-    accessed: '2026-12-06',
-    note: 'El título es una descripción. Resultado aproximado del SG Trend Index en 2023; otro reporte da una pérdida algo mayor.',
+    note: 'Fuente secundaria (prensa especializada), por eso la cifra se da como aproximada. El título es una descripción. Resultado del SG Trend Index en 2022.',
   },
   SG_TREND_2025_H1: {
     id: 'alternatives-watch-sg-trend-2025-s1',
@@ -842,7 +826,7 @@ export const SOURCES = {
     url: 'https://www.alternativeswatch.com/2025/07/01/trend-following-hedge-funds-loss-h1-societe-generale-index/',
     published: '2025-07-01',
     accessed: '2026-12-06',
-    note: 'Prensa especializada; el título es una descripción. Resultado del índice en 2024 y en el primer semestre de 2025.',
+    note: 'Fuente secundaria (prensa especializada); el título es una descripción. Resultado del índice en 2024, que se da como aproximado, y en lo que iba de 2025 al 26 de junio.',
   },
   SG_TREND_2025: {
     id: 'fulcrum-sg-trend-2025',
@@ -852,7 +836,7 @@ export const SOURCES = {
     url: 'https://fulcrumasset.com/insights/investment-insights/fulcrum-multi-asset-trend-mat-2025/',
     published: '2025',
     accessed: '2026-12-06',
-    note: 'El título es una descripción. Lo escribe una gestora de fondos de tendencia; la fecha indica el año al que se refiere el dato.',
+    note: 'Fuente secundaria: lo escribe una gestora de fondos de tendencia, no el proveedor del índice, y la cifra se da como aproximada. El título es una descripción; la fecha indica el año al que se refiere el dato.',
   },
   SG_TREND_2026: {
     id: 'top-traders-unplugged-sg-trend-2026-11',
@@ -863,7 +847,7 @@ export const SOURCES = {
     url: 'https://www.toptradersunplugged.com/trend-following-week-in-review-november-27-2026/',
     published: '2026-11-27',
     accessed: '2026-12-06',
-    note: 'El título es una descripción. Estimación provisional de Société Générale para el año en curso.',
+    note: 'Fuente secundaria: resumen semanal que reproduce la estimación provisional de Société Générale para el año en curso. El título es una descripción.',
   },
   CFTC_4_41: {
     id: 'cftc-regla-4-41',

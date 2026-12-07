@@ -748,12 +748,12 @@ export const SOURCES = {
   XTB_WARNING: {
     id: 'xtb-aviso',
     short: 'XTB',
-    title: 'Aviso de riesgo en el sitio internacional de XTB',
+    title: 'Aviso de riesgo en el sitio de XTB para el Reino Unido',
     publisher: 'XTB',
     url: 'https://www.xtb.com/en',
     published: '2026-12-06',
     accessed: '2026-12-06',
-    note: 'Aviso de riesgo leído ese día: 78% de las cuentas minoristas pierde con CFD de este proveedor.',
+    note: 'Aviso de riesgo de XTB Limited, la filial del Reino Unido, leído ese día: 78% de las cuentas minoristas pierde con CFD de este proveedor.',
   },
   FINRA_APALANCADOS: {
     id: 'finra-etf-apalancados',
