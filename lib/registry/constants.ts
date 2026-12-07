@@ -4,6 +4,11 @@ import {
   TERMS as ANALISIS_TERMS,
 } from '@/app/analisis-tecnico/constants'
 import {
+  QUIZ as BACKTESTING_QUIZ,
+  SOURCES as BACKTESTING_SOURCES,
+  TERMS as BACKTESTING_TERMS,
+} from '@/app/backtesting/constants'
+import {
   QUIZ as BITCOIN_QUIZ,
   SOURCES as BITCOIN_SOURCES,
   TERMS as BITCOIN_TERMS,
@@ -13,6 +18,11 @@ import {
   SOURCES as BONOS_SOURCES,
   TERMS as BONOS_TERMS,
 } from '@/app/bonos/constants'
+import {
+  QUIZ as BOTS_QUIZ,
+  SOURCES as BOTS_SOURCES,
+  TERMS as BOTS_TERMS,
+} from '@/app/bots-de-trading/constants'
 import {
   QUIZ as COSTA_RICA_QUIZ,
   SOURCES as COSTA_RICA_SOURCES,
@@ -39,6 +49,11 @@ import {
   TERMS as RIESGO_TERMS,
 } from '@/app/gestion-de-riesgo/constants'
 import {
+  QUIZ as IA_QUIZ,
+  SOURCES as IA_SOURCES,
+  TERMS as IA_TERMS,
+} from '@/app/ia-y-agentes/constants'
+import {
   QUIZ as MERCADOS_QUIZ,
   SOURCES as MERCADOS_SOURCES,
   TERMS as MERCADOS_TERMS,
@@ -49,10 +64,20 @@ import {
   TERMS as PORTAFOLIO_TERMS,
 } from '@/app/portafolio/constants'
 import {
+  QUIZ as REVERSION_QUIZ,
+  SOURCES as REVERSION_SOURCES,
+  TERMS as REVERSION_TERMS,
+} from '@/app/reversion-y-pares/constants'
+import {
   QUIZ as SIMULADOR_QUIZ,
   SOURCES as SIMULADOR_SOURCES,
   TERMS as SIMULADOR_TERMS,
 } from '@/app/simulador/constants'
+import {
+  QUIZ as TENDENCIA_QUIZ,
+  SOURCES as TENDENCIA_SOURCES,
+  TERMS as TENDENCIA_TERMS,
+} from '@/app/tendencia-y-momentum/constants'
 import {
   QUIZ as VELAS_QUIZ,
   SOURCES as VELAS_SOURCES,
@@ -139,5 +164,35 @@ export const PAGE_REFERENCES: PageReferences[] = [
     sources: SIMULADOR_SOURCES,
     terms: SIMULADOR_TERMS,
     quiz: SIMULADOR_QUIZ,
+  },
+  {
+    slug: 'tendencia-y-momentum',
+    sources: TENDENCIA_SOURCES,
+    terms: TENDENCIA_TERMS,
+    quiz: TENDENCIA_QUIZ,
+  },
+  {
+    slug: 'reversion-y-pares',
+    sources: REVERSION_SOURCES,
+    terms: REVERSION_TERMS,
+    quiz: REVERSION_QUIZ,
+  },
+  {
+    slug: 'backtesting',
+    sources: BACKTESTING_SOURCES,
+    terms: BACKTESTING_TERMS,
+    quiz: BACKTESTING_QUIZ,
+  },
+  {
+    slug: 'bots-de-trading',
+    sources: BOTS_SOURCES,
+    terms: BOTS_TERMS,
+    quiz: BOTS_QUIZ,
+  },
+  {
+    slug: 'ia-y-agentes',
+    sources: IA_SOURCES,
+    terms: IA_TERMS,
+    quiz: IA_QUIZ,
   },
 ]

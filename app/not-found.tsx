@@ -17,7 +17,7 @@ const NotFoundPage = () => (
     </h1>
     <p className='text-lg leading-8 text-muted-foreground'>
       Puede que la dirección tenga un error o que la página haya cambiado de
-      nombre. Las doce lecciones están en la página de inicio y en el menú.
+      nombre. Todas las lecciones están en la página de inicio y en el menú.
     </p>
     <div className='mt-2 flex flex-wrap gap-3'>
       <Link href='/' className={buttonVariants({ size: 'lg' })}>

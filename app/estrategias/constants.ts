@@ -1005,7 +1005,7 @@ export const SOURCES = {
     url: 'https://www.finra.org/rules-guidance/notices/26-10',
     published: '2026-04-20',
     accessed: '2026-12-06',
-    note: 'Elimina la designación de pattern day trader y su patrimonio mínimo de 25 000 dólares. Rige desde el 4 de junio de 2026; los brókers pueden aplicarla hasta el 20 de octubre de 2027.',
+    note: 'Elimina la designación de pattern day trader y su patrimonio mínimo de 25 000 dólares. Rige desde el 4 de junio de 2026; los brókers tienen hasta el 20 de octubre de 2027 para aplicarla.',
   },
   FINRA_4210: {
     id: 'finra-rule-4210',
@@ -1036,7 +1036,7 @@ export const SOURCES = {
     url: 'https://econpapers.repec.org/RePEc:eee:jfinec:v:106:y:2012:i:3:p:473-491',
     published: '2012',
     accessed: '2026-12-06',
-    note: 'Dow Jones Industrial Average, datos diarios de 1897 a 2011.',
+    note: 'Resumen del artículo en EconPapers. Dow Jones Industrial Average, datos diarios de 1897 a 2011.',
   },
   AVRAMOV_2006: {
     id: 'avramov-chordia-goyal-2006',
@@ -1165,12 +1165,12 @@ export const SOURCES = {
   XTB_WARNING: {
     id: 'xtb-aviso',
     short: 'XTB',
-    title: 'Aviso de riesgo en el sitio internacional de XTB',
+    title: 'Aviso de riesgo en el sitio de XTB para el Reino Unido',
     publisher: 'XTB',
     url: 'https://www.xtb.com/en',
     published: '2026-12-06',
     accessed: '2026-12-06',
-    note: 'Aviso de riesgo leído ese día: 78% de las cuentas minoristas pierde con CFD de este proveedor.',
+    note: 'Aviso de riesgo de XTB Limited, la filial del Reino Unido, leído ese día: 78% de las cuentas minoristas pierde con CFD de este proveedor.',
   },
   CNMV_2017: {
     id: 'cnmv-cfd-2017',

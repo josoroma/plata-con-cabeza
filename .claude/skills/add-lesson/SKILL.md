@@ -27,6 +27,8 @@ Add the lesson to `LESSONS` in `lib/course/constants.ts`: slug (Spanish, kebab-c
 
 Once `constants.ts` exists, add `{ slug, sources: SOURCES, terms: TERMS, quiz: QUIZ }` for the route to `PAGE_REFERENCES` in `lib/registry/constants.ts` (import them as `SOURCES as <NAME>_SOURCES`, and so on). Without it the lesson's citation chips and glossary links land on `/fuentes` and `/glosario` with no matching entry, and the build writes no answer key for its quiz. `npx vitest run lib/registry` checks it.
 
+The lesson count is spelled out in two places that no test checks: the hero (`app/components/home-hero.tsx`, "Diecisiete lecciones…") and the course map heading (`app/components/course-map.tsx`). Update both, and the counts and lesson table in `README.md`, when a lesson is added or removed. If it suits a kind of reader, add it to a reading path in `READING_PATHS` (`app/constants.ts`).
+
 ## 3. Build in this order
 
 1. `app/<slug>/types.ts` — data shapes and props for every component you will write.

@@ -76,10 +76,10 @@ export const TestingSection = () => {
       <Callout tone='cuidado' title='Una curva de ganancias no es un historial'>
         <p>
           En Estados Unidos, la regla 4.41 de la Commodity Futures Trading
-          Commission obliga a quien muestra resultados simulados de trading a
-          advertir que no corresponden a operaciones reales, que suelen
-          diseñarse mirando hacia atrás y que nada garantiza resultados
-          parecidos en una cuenta.
+          Commission obliga a quien muestra resultados simulados de un asesor o
+          de un fondo de futuros a advertir que no corresponden a operaciones
+          reales, que suelen diseñarse mirando hacia atrás y que nada garantiza
+          resultados parecidos en una cuenta.
           <Cite source={SOURCES.CFTC_4_41} /> Un curso, un grupo de señales o un
           video que muestra una curva de ganancias sin decir cuántas operaciones
           tiene, en qué mercados se midió y si hubo un tramo fuera de muestra no

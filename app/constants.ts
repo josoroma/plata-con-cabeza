@@ -46,6 +46,24 @@ export const READING_PATHS: ReadingPath[] = [
     text: 'La lección 11 se puede leer sola. Si le falta base, la 1 explica el riesgo y la 10, cuánto poner en algo que puede caer a la mitad.',
     lessons: ['bitcoin-y-cripto', 'fundamentos', 'gestion-de-riesgo'],
   },
+  {
+    id: 'estrategias-avanzadas',
+    title: 'Ya opera y quiere estrategias con evidencia',
+    text: 'Las lecciones 13 y 14 repasan las estrategias que se han estudiado por décadas y lo que queda de cada una después de los costos. La 15 enseña a probar una regla sin engañarse.',
+    lessons: ['tendencia-y-momentum', 'reversion-y-pares', 'backtesting'],
+  },
+  {
+    id: 'automatizar',
+    title: 'Quiere automatizar con un bot o con IA',
+    text: 'Antes de programar, una regla escrita y un límite de pérdida. Después, cómo probarla, qué controles necesita un bot y qué puede hacer un agente de IA mientras usted aprueba cada orden.',
+    lessons: [
+      'estrategias',
+      'gestion-de-riesgo',
+      'backtesting',
+      'bots-de-trading',
+      'ia-y-agentes',
+    ],
+  },
 ]
 
 export const PRINCIPLES: Principle[] = [

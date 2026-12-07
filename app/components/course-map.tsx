@@ -17,7 +17,7 @@ export const CourseMap = () => {
         id='lecciones-titulo'
         className='font-heading text-3xl font-semibold tracking-tight'
       >
-        Las doce lecciones
+        Las diecisiete lecciones
       </h2>
       <div className='mt-8 flex flex-col gap-10'>
         {parts.map((part) => (

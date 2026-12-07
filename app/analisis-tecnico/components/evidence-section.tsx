@@ -66,11 +66,11 @@ export const EvidenceSection = () => (
       </p>
       <p>
         En Estados Unidos, la regla 4.41 de la Commodity Futures Trading
-        Commission (CFTC) obliga a quien presenta resultados simulados de
-        trading a advertir que tienen limitaciones, que no corresponden a
-        operaciones reales, que suelen diseñarse con el beneficio de mirar hacia
-        atrás y que nada garantiza resultados parecidos en una cuenta. Así decía
-        el texto vigente al 6 de diciembre de 2026.
+        Commission (CFTC) obliga a quien presenta resultados simulados de un
+        asesor o de un fondo de futuros a advertir que tienen limitaciones, que
+        no corresponden a operaciones reales, que suelen diseñarse con el
+        beneficio de mirar hacia atrás y que nada garantiza resultados parecidos
+        en una cuenta. Así decía el texto vigente al 6 de diciembre de 2026.
         <Cite source={SOURCES.CFTC_4_41} />
       </p>
       <p>
@@ -84,8 +84,8 @@ export const EvidenceSection = () => (
       <p>
         El caso con evidencia más sólida se parece poco a una persona frente a
         un gráfico. Moskowitz, Ooi y Pedersen encontraron que en 58 contratos de
-        futuros y a plazo, entre 1985 y 2009, el rendimiento de los doce meses
-        anteriores ayudaba a anticipar el del mes siguiente en todos los
+        futuros y a plazo, con datos de 1965 a 2009, el rendimiento de los doce
+        meses anteriores ayudaba a anticipar el del mes siguiente en todos los
         contratos estudiados. Sus resultados son antes de comisiones.
         <Cite source={SOURCES.MOSKOWITZ_2012} /> Hurst, Ooi y Pedersen
         extendieron la idea a 67 mercados, de 1880 a 2016, y la estrategia dio
@@ -111,11 +111,11 @@ export const EvidenceSection = () => (
           Cifras tomadas de reportes de prensa y de gestoras, porque la página
           del índice no se pudo consultar.
           <Cite source={SOURCES.SG_TREND_2022} />
-          <Cite source={SOURCES.SG_TREND_2023} />
           <Cite source={SOURCES.SG_TREND_2025_H1} />
           <Cite source={SOURCES.SG_TREND_2025} />
-          <Cite source={SOURCES.SG_TREND_2026} /> La moneda de las cifras y si
-          descuentan todas las comisiones no se pudieron confirmar.
+          <Cite source={SOURCES.SG_TREND_2026} /> El resultado de 2023 no se
+          pudo confirmar y no aparece. La moneda de las cifras y si descuentan
+          todas las comisiones tampoco se pudieron confirmar.
         </>
       }
     >
@@ -128,11 +128,12 @@ export const EvidenceSection = () => (
     </FigureFrame>
     <Prose>
       <p>
-        Después del récord de 2022, el índice pasó tres años con poco que
-        mostrar, y en el primer semestre de 2025 llegó a perder 10,48%.
-        <Cite source={SOURCES.SG_TREND_2025_H1} /> Ese fue el camino de un
-        índice que reparte su apuesta entre diez fondos y decenas de mercados.
-        Una regla aplicada a un solo activo no tiene esa diversificación, y su
+        Después del récord de 2022, el índice ganó menos de 3% en cada uno de
+        2024 y 2025, y en el primer semestre de 2025 llegó a perder 10,48%.
+        <Cite source={SOURCES.SG_TREND_2025_H1} />
+        <Cite source={SOURCES.SG_TREND_2025} /> Ese fue el camino de un índice
+        que reparte su apuesta entre diez fondos y decenas de mercados. Una
+        regla aplicada a un solo activo no tiene esa diversificación, y su
         camino puede ser bastante más accidentado.
       </p>
     </Prose>

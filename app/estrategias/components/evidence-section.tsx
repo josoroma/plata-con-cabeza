@@ -78,8 +78,8 @@ export const EvidenceSection = () => {
           aviso decía {facts.ig} en el sitio de IG para el Reino Unido,
           <Cite source={SOURCES.IG_CHARGES} /> {facts.cmc} en el de CMC Markets
           <Cite source={SOURCES.CMC_WARNING} /> y {facts.saxo} en el de Saxo,
-          <Cite source={SOURCES.SAXO_WARNING} /> y {facts.xtb} en el sitio
-          internacional de XTB.
+          <Cite source={SOURCES.SAXO_WARNING} /> y {facts.xtb} en el sitio de
+          XTB para el Reino Unido.
           <Cite source={SOURCES.XTB_WARNING} /> Ese porcentaje mide cuentas que
           perdieron plata y no dice nada de la probabilidad de acertar una
           operación.

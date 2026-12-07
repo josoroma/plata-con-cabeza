@@ -427,14 +427,18 @@ describe('oscillator figures', () => {
 })
 
 describe('trendIndexRows', () => {
-  it('marks the approximate figures', () => {
+  it('marks the approximate figures and leaves out the unresolved 2023', () => {
     const rows = trendIndexRows()
     expect(rows).toHaveLength(TREND_INDEX.length)
-    expect(rows.find((row) => row.id === '2023')?.cells.resultado).toBe(
-      'Cerca de −3%',
-    )
+    expect(rows.find((row) => row.id === '2023')).toBeUndefined()
     expect(rows.find((row) => row.id === '2022')?.cells.resultado).toBe(
-      '+27,3%',
+      'Cerca de +27%',
+    )
+    expect(rows.find((row) => row.id === '2024')?.cells.resultado).toBe(
+      'Cerca de +2,6%',
+    )
+    expect(rows.find((row) => row.id === '2026')?.cells.resultado).toBe(
+      '+11,15%',
     )
   })
 })

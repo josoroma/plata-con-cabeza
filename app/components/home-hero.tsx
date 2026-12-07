@@ -17,9 +17,11 @@ export const HomeHero = () => (
         {COURSE_TITLE}
       </h1>
       <p className='mt-6 max-w-[58ch] text-lg leading-8 text-pretty text-muted-foreground sm:text-xl sm:leading-9'>
-        Doce lecciones para entender en qué se puede invertir desde Costa Rica,
-        cuánto cuesta cada opción y qué puede salir mal. Cada una trae
-        simuladores para probar las ideas antes de arriesgar un colón.
+        Diecisiete lecciones para entender en qué se puede invertir desde Costa
+        Rica, cuánto cuesta cada opción y qué puede salir mal, hasta cómo se
+        prueba y se automatiza una estrategia con bots e inteligencia
+        artificial. Cada lección trae simuladores para probar las ideas antes de
+        arriesgar un colón.
       </p>
       <div className='mt-8 flex flex-wrap items-center gap-3'>
         <Link href='/fundamentos' className={buttonVariants({ size: 'lg' })}>
