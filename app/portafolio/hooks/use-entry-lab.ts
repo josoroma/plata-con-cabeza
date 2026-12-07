@@ -1,0 +1,23 @@
+import {
+  ENTRY_ASSETS,
+  ENTRY_EXAMPLE,
+  ENTRY_FIELDS,
+} from '@/app/portafolio/constants'
+import { buildEntry, entryFields } from '@/app/portafolio/utils'
+import { useChoice } from '@/hooks/use-choice'
+import { useSliderFields } from '@/hooks/use-slider-fields'
+
+export const useEntryLab = () => {
+  const { values, fields } = useSliderFields(ENTRY_FIELDS)
+  const asset = useChoice(ENTRY_ASSETS, ENTRY_EXAMPLE.asset)
+
+  return {
+    asset,
+    fields: entryFields(fields, values.parts),
+    ...buildEntry({
+      asset: asset.value,
+      start: values.start,
+      parts: values.parts,
+    }),
+  }
+}

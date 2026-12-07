@@ -1,0 +1,16 @@
+/** Names a formatter, so data (not functions) can cross into client components. */
+export type ValueFormat =
+  | 'colones'
+  | 'dollars'
+  | 'dollars-cents'
+  | 'percent'
+  | 'percent-fine'
+  | 'signed-percent'
+  | 'number'
+  | 'decimal'
+  | 'compact'
+  | 'price'
+  | 'multiple'
+  | 'years'
+  | 'year'
+  | 'btc'

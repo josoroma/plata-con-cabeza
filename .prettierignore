@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+coverage/
+package-lock.json
+next-env.d.ts
+# Vendored by the skills CLI from blader/humanizer; skills-lock.json pins its hash.
+.claude/skills/humanizer/
