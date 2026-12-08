@@ -1,11 +1,18 @@
 import type { ReactNode } from 'react'
 
+import type { Locale } from '@/lib/i18n/types'
 import type { Source } from '@/lib/sources/types'
 
 export type PartId =
   'bases' | 'mercados' | 'trading' | 'cripto' | 'practica' | 'avanzadas'
 
-export type Level = 'Básico' | 'Intermedio' | 'Avanzado'
+export type Level =
+  | 'Básico'
+  | 'Intermedio'
+  | 'Avanzado'
+  | 'Beginner'
+  | 'Intermediate'
+  | 'Advanced'
 
 /** One entry of the course map. Section lists live with each route. */
 export type Lesson = {
@@ -51,6 +58,14 @@ export type ChildrenProps = {
   children: ReactNode
 }
 
+export type ShellProps = ChildrenProps & {
+  locale: Locale
+}
+
+export type LocaleOnlyProps = {
+  locale: Locale
+}
+
 export type JosoromaLogoProps = {
   className?: string
 }
@@ -63,12 +78,16 @@ export type LessonLayoutProps = {
   slug: string
   sections: LessonSectionLink[]
   sources?: Source[]
+  /** 'en' for the English edition under /en; Spanish otherwise. */
+  locale?: Locale
   children: ReactNode
 }
 
 export type LessonHeroProps = {
   lesson: Lesson
   partLabel: string
+  /** "Lección" or "Lesson". */
+  lessonLabel: string
 }
 
 export type LessonSectionProps = {
@@ -113,6 +132,7 @@ export type RevealProps = {
 
 export type LessonPagerProps = {
   slug: string
+  locale?: Locale
 }
 
 export type LessonCompleteProps = {

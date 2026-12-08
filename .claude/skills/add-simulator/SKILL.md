@@ -9,7 +9,7 @@ argument-hint: '<lesson-slug> "<what it should teach>"'
 
 Target: `$ARGUMENTS`
 
-Read `.claude/rules/architecture.md` and `.claude/rules/lessons.md`. Good examples to copy: `app/velas/components/candle-builder.tsx` (sliders to a drawing), `timeframe-lab.tsx` (a choice that redraws a chart), `pattern-drill.tsx` (practice rounds with a score).
+Read `.claude/rules/architecture.md` and `.claude/rules/lessons.md`. Good examples to copy: `app/(es)/velas/components/candle-builder.tsx` (sliders to a drawing), `timeframe-lab.tsx` (a choice that redraws a chart), `pattern-drill.tsx` (practice rounds with a score).
 
 ## Decide what it teaches
 
@@ -17,7 +17,7 @@ State the lesson of the simulator in one sentence ("a 1% fee takes about a quart
 
 ## Build
 
-1. **Types** in `app/<slug>/types.ts`: the input values, the result, and the component props.
+1. **Types** in `app/(es)/<slug>/types.ts`: the input values, the result, and the component props.
 2. **Controls** in `constants.ts` as `SliderDefinition[]` (id, label, min, max, step, initial, format) or `ChoiceOption[]`. Labels in Spanish, with the unit in the format, not the label.
 3. **Maths** in `utils.ts` as a pure function from input values to a result object: chart data, `StatItem[]`, and the reading text. No React, no formatting side effects, no randomness without `seeded()`.
 4. **Test** in `utils.test.ts`: a known case worked by hand, the zero case, and the extremes of each control.

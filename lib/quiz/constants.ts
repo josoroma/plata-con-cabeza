@@ -1,3 +1,4 @@
+import type { Locale } from '@/lib/i18n/types'
 import type { OptionState } from '@/lib/quiz/types'
 
 export const OPTION_STYLES: Record<OptionState, string> = {
@@ -7,4 +8,19 @@ export const OPTION_STYLES: Record<OptionState, string> = {
   wrong: 'bg-bear/10 ring-bear/60',
 }
 
-export const QUIZ_ERROR = 'No se pudo corregir la prueba. Inténtelo de nuevo.'
+/** What to say after grading: everything right, most of it, or less. */
+export const SCORE_MESSAGES: Record<
+  Locale,
+  Record<'all' | 'most' | 'few', string>
+> = {
+  es: {
+    all: 'Todo correcto. Puede pasar a la siguiente lección.',
+    most: 'Buen resultado. Revise las explicaciones de las que falló.',
+    few: 'Vale la pena releer las secciones marcadas y volver a intentarlo.',
+  },
+  en: {
+    all: 'All correct. You can move on to the next lesson.',
+    most: 'Good result. Read the explanations for the ones you missed.',
+    few: 'Reread the sections behind the questions you missed, then try again.',
+  },
+}

@@ -1,9 +1,10 @@
-import { LESSONS } from '@/lib/course/constants'
-import { lessonHref } from '@/lib/course/utils'
+import { lessonHref, lessonsFor } from '@/lib/course/utils'
 import type { GlossaryTerm } from '@/lib/glossary/types'
+import type { Locale } from '@/lib/i18n/types'
+import { localizePath } from '@/lib/i18n/utils'
 import type { AnswerKey } from '@/lib/quiz/schema'
 import { answerKeyFile, toAnswerKey } from '@/lib/quiz/utils'
-import { PAGE_REFERENCES } from '@/lib/registry/constants'
+import { REFERENCES_BY_LOCALE } from '@/lib/registry/constants'
 import type {
   PageLink,
   PageReferences,
@@ -20,31 +21,41 @@ export const searchKey = (text: string) =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
 
-export const pageLink = (slug: string): PageLink => {
-  const lesson = LESSONS.find((item) => item.slug === slug)
+export const pageLink = (slug: string, locale: Locale = 'es'): PageLink => {
+  const lesson = lessonsFor(locale).find((item) => item.slug === slug)
   return lesson
     ? {
         slug,
         number: lesson.number,
         title: lesson.title,
-        href: lessonHref(slug),
+        href: lessonHref(slug, locale),
       }
-    : { slug, number: '', title: 'Inicio', href: '/' }
+    : {
+        slug,
+        number: '',
+        title: locale === 'en' ? 'Home' : 'Inicio',
+        href: localizePath('/', locale),
+      }
 }
+
+/** Every page's references in one edition. */
+export const referencesFor = (locale: Locale = 'es') =>
+  REFERENCES_BY_LOCALE[locale]
 
 /** Merges the pages' records by id and lists the pages that use each one. */
 export const collectEntries = <Item extends { id: string }>(
   pages: PageReferences[],
   pick: (page: PageReferences) => Record<string, Item>,
+  locale: Locale = 'es',
 ) => {
   const entries = new Map<string, Item & { pages: PageLink[] }>()
   pages.forEach((page) =>
     Object.values(pick(page)).forEach((item) => {
       const entry = entries.get(item.id)
       if (!entry)
-        entries.set(item.id, { ...item, pages: [pageLink(page.slug)] })
+        entries.set(item.id, { ...item, pages: [pageLink(page.slug, locale)] })
       else if (!entry.pages.some((link) => link.slug === page.slug))
-        entry.pages.push(pageLink(page.slug))
+        entry.pages.push(pageLink(page.slug, locale))
     }),
   )
   return [...entries.values()]
@@ -77,38 +88,45 @@ export const pickSources = (page: PageReferences): Record<string, Source> =>
 export const pickTerms = (page: PageReferences): Record<string, GlossaryTerm> =>
   page.terms
 
-export const sourceEntries = (): SourceEntry[] =>
-  collectEntries(PAGE_REFERENCES, pickSources).sort(
+export const sourceEntries = (locale: Locale = 'es'): SourceEntry[] =>
+  collectEntries(referencesFor(locale), pickSources, locale).sort(
     (a, b) =>
-      a.short.localeCompare(b.short, 'es') ||
-      a.title.localeCompare(b.title, 'es'),
+      a.short.localeCompare(b.short, locale) ||
+      a.title.localeCompare(b.title, locale),
   )
 
-export const termEntries = (): TermEntry[] =>
-  collectEntries(PAGE_REFERENCES, pickTerms).sort((a, b) =>
-    a.term.localeCompare(b.term, 'es'),
+export const termEntries = (locale: Locale = 'es'): TermEntry[] =>
+  collectEntries(referencesFor(locale), pickTerms, locale).sort((a, b) =>
+    a.term.localeCompare(b.term, locale),
   )
 
-export const countSources = () => sourceEntries().length
+export const countSources = (locale: Locale = 'es') =>
+  sourceEntries(locale).length
 
-export const countTerms = () => termEntries().length
+export const countTerms = (locale: Locale = 'es') => termEntries(locale).length
 
 /** One answer-key file per page with a quiz: `{ archivo: 'velas.json' }`. */
-export const answerKeyParams = () =>
-  PAGE_REFERENCES.filter((page) => page.quiz?.length).map((page) => ({
-    archivo: answerKeyFile(page.slug),
-  }))
+export const answerKeyParams = (locale: Locale = 'es') =>
+  referencesFor(locale)
+    .filter((page) => page.quiz?.length)
+    .map((page) => ({ archivo: answerKeyFile(page.slug) }))
 
 /** The answer key a file name stands for, or null if no quiz matches it. */
-export const answerKeyFor = (file: string): AnswerKey | null => {
-  const page = PAGE_REFERENCES.find(
+export const answerKeyFor = (
+  file: string,
+  locale: Locale = 'es',
+): AnswerKey | null => {
+  const page = referencesFor(locale).find(
     (item) => item.quiz?.length && answerKeyFile(item.slug) === file,
   )
   return page?.quiz ? toAnswerKey(page.slug, page.quiz) : null
 }
 
-/** Lessons in LESSONS that have no entry in PAGE_REFERENCES yet. */
-export const missingLessons = () =>
-  LESSONS.filter(
-    (lesson) => !PAGE_REFERENCES.some((page) => page.slug === lesson.slug),
-  ).map((lesson) => lesson.slug)
+/** Lessons in an edition's course map that have no references entry yet. */
+export const missingLessons = (locale: Locale = 'es') =>
+  lessonsFor(locale)
+    .filter(
+      (lesson) =>
+        !referencesFor(locale).some((page) => page.slug === lesson.slug),
+    )
+    .map((lesson) => lesson.slug)

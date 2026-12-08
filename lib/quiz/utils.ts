@@ -1,3 +1,5 @@
+import type { Locale } from '@/lib/i18n/types'
+import { localizePath } from '@/lib/i18n/utils'
 import type { Answer, AnswerKey, QuizSubmission } from '@/lib/quiz/schema'
 import type {
   OptionState,
@@ -7,6 +9,7 @@ import type {
   QuizResult,
   SelectAnswer,
 } from '@/lib/quiz/types'
+import { SCORE_MESSAGES } from '@/lib/quiz/constants'
 import { seedFrom, seeded, shuffle } from '@/lib/sim/random'
 
 /**
@@ -58,9 +61,9 @@ export const toPublicQuestions = (
 /** Name of a lesson's answer-key file. */
 export const answerKeyFile = (slug: string) => `${slug}.json`
 
-/** Where the static export writes a lesson's answer key. */
-export const answerKeyPath = (slug: string) =>
-  `/respuestas/${answerKeyFile(slug)}`
+/** Where the static export writes a lesson's answer key in each edition. */
+export const answerKeyPath = (slug: string, locale: Locale = 'es') =>
+  localizePath(`/respuestas/${answerKeyFile(slug)}`, locale)
 
 /** What the answer-key file holds: each question's right option and explanation. */
 export const toAnswerKey = (
@@ -138,15 +141,21 @@ export const isComplete = (
   answers: Record<string, string>,
 ) => questions.every((question) => answers[question.id] !== undefined)
 
-export const scoreLabel = ({ score, total }: QuizResult) =>
-  `${score} de ${total} respuestas correctas`
+export const scoreLabel = (
+  { score, total }: QuizResult,
+  locale: Locale = 'es',
+) =>
+  locale === 'en'
+    ? `${score} of ${total} answers correct`
+    : `${score} de ${total} respuestas correctas`
 
-export const scoreMessage = ({ score, total }: QuizResult) => {
+export const scoreMessage = (
+  { score, total }: QuizResult,
+  locale: Locale = 'es',
+) => {
   const share = score / total
-  if (share === 1) return 'Todo correcto. Puede pasar a la siguiente lección.'
-  if (share >= 0.7)
-    return 'Buen resultado. Revise las explicaciones de las que falló.'
-  return 'Vale la pena releer las secciones marcadas y volver a intentarlo.'
+  const band = share === 1 ? 'all' : share >= 0.7 ? 'most' : 'few'
+  return SCORE_MESSAGES[locale][band]
 }
 
 export const keepBestScore = (

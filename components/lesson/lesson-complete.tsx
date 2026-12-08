@@ -8,7 +8,7 @@ import { useLessonComplete } from '@/hooks/use-lesson-complete'
 import type { LessonCompleteProps } from '@/lib/course/types'
 
 export const LessonComplete = ({ slug }: LessonCompleteProps) => {
-  const { isDone, onToggle } = useLessonComplete(slug)
+  const { isDone, label, note, onToggle } = useLessonComplete(slug)
 
   return (
     <div className='flex flex-wrap items-center gap-4 border-t py-10'>
@@ -22,11 +22,9 @@ export const LessonComplete = ({ slug }: LessonCompleteProps) => {
           strokeWidth={2}
           data-icon='inline-start'
         />
-        {isDone ? 'Lección completada' : 'Marcar como completada'}
+        {label}
       </Button>
-      <p className='text-sm text-muted-foreground'>
-        El avance se guarda solo en este navegador.
-      </p>
+      <p className='text-sm text-muted-foreground'>{note}</p>
     </div>
   )
 }

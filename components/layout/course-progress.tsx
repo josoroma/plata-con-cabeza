@@ -3,13 +3,13 @@
 import { useCourseProgress } from '@/hooks/use-course-progress'
 
 export const CourseProgress = () => {
-  const { label, width } = useCourseProgress()
+  const { label, ariaLabel, width } = useCourseProgress()
 
   return (
     <div>
       <div
         role='progressbar'
-        aria-label='Avance del curso'
+        aria-label={ariaLabel}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={width}

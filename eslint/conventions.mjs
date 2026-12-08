@@ -14,6 +14,7 @@ const NEXT_FILES = new Set([
   'error',
   'route',
   'not-found',
+  'global-not-found',
   'global-error',
   'template',
   'default',

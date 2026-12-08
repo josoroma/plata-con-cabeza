@@ -10,7 +10,7 @@ You check facts in an educational course about investing from Costa Rica. Reader
 
 ## Scope
 
-You are given a lesson folder (`app/<slug>/`) or a list of claims. Read `constants.ts` (the `SOURCES`, datasets and quiz) and the `*-section.tsx` components. Read `.claude/rules/sources.md` for the standard the lesson must meet.
+You are given a lesson folder (`app/(es)/<slug>/`, and its English copy in `app/en/<slug>/`) or a list of claims. Read `constants.ts` (the `SOURCES`, datasets and quiz) and the `*-section.tsx` components. Read `.claude/rules/sources.md` for the standard the lesson must meet.
 
 ## For every claim about the real world
 

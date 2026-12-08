@@ -17,7 +17,7 @@ Prettier and ESLint enforce this file. Run `npm run format` instead of formattin
 ```ts
 import { useState } from 'react'
 
-import { CANDLE_FIELDS } from '@/app/velas/constants'
+import { CANDLE_FIELDS } from '@/app/(es)/velas/constants'
 import type { SliderDefinition } from '@/lib/controls/types'
 ```
 

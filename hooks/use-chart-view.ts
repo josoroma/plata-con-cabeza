@@ -1,3 +1,4 @@
+import { useLocale } from '@/hooks/use-locale'
 import type { ChartViewOptions, TooltipEntry } from '@/lib/charts/types'
 import { areaSeries, buildChartConfig, lineSeries } from '@/lib/charts/utils'
 import { formatValue } from '@/lib/format/utils'
@@ -9,11 +10,12 @@ export const useChartView = ({
   yFormat,
   xFormat,
 }: ChartViewOptions) => {
-  const formatY = (value: number) => formatValue(value, yFormat)
+  const locale = useLocale()
+  const formatY = (value: number) => formatValue(value, yFormat, locale)
 
   const formatX = (value: number | string) =>
     typeof value === 'number' && xFormat
-      ? formatValue(value, xFormat)
+      ? formatValue(value, xFormat, locale)
       : String(value)
 
   const formatLabel = (_: unknown, entries: readonly TooltipEntry[]) =>

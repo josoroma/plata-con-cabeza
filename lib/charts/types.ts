@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { Locale } from '@/lib/i18n/types'
 
 import type { ValueFormat } from '@/lib/format/types'
 import type { Scenario, Tone } from '@/lib/market/types'
@@ -31,6 +32,7 @@ export type CandleChartOptions = {
   showTime: boolean
   /** Narrow charts move level names out of the plot. */
   compact: boolean
+  locale: Locale
   onReadout: (text: string) => void
 }
 

@@ -25,7 +25,7 @@ The local ESLint plugin (`eslint/conventions.mjs`) enforces everything marked **
 
 The same names and shapes apply to module files under `lib/<area>/`.
 
-- Components live in a `components/` folder: `app/<route>/components/` for one route, `components/<area>/` when shared. **lint** — kebab-case file, PascalCase export, one component per file, file name matches the export (`pattern-drill.tsx` exports `PatternDrill`).
+- Components live in a `components/` folder: `app/(es)/<route>/components/` or `app/en/<route>/components/` for one route, `components/<area>/` when shared. **lint** — kebab-case file, PascalCase export, one component per file, file name matches the export (`pattern-drill.tsx` exports `PatternDrill`).
 - Hooks live in a `hooks/` folder. **lint** — file `use-thing.ts` exports exactly `useThing`.
 - Tests sit next to the file they test: `utils.test.ts`.
 
@@ -81,7 +81,7 @@ Reuse before writing new UI.
 - Lesson frame: `LessonLayout`, `LessonSection`, `Prose`, `Callout` (tones `idea`, `cuidado`, `tico`, `dato`), `KeyPoints`, `FigureFrame`, `CompareTable`, `Cite`, `Term`.
 - Controls: `SliderField` with `useSliderFields(definitions)`, `ChoiceField` with `useChoice(options, initial)`, `ControlGrid`, `StatRow`, `Reading`.
 - Charts: `CandleFigure` (candles or a line from a `Scenario`), `TrendChart`, `BarsChart`, `DonutChart`, and `SeriesLegend` to name the series of a chart that draws more than one (pass it the same `ChartSeries[]`). `TrendChart` starts its y axis at zero; pass `fitY` for prices, index levels or account values, and `logScale` only when the text explains the log scale. Colours are named (`signal`, `bull`, `bear`, `alt`, `btc`, `muted`, `fg`), never hex.
-- Formatting: `formatValue` and the specific formatters in `lib/format/utils`.
+- Formatting: `formatValue` and the specific formatters in `lib/format/utils`; English routes use the same names from `lib/format-en/utils`. Shared kit components that print text read the locale from the URL (`useLocale`, `useUiText`) or take a `locale` prop from server code, and look their strings up in `UI_TEXT` (`lib/i18n/constants.ts`).
 - Quiz: `<Quiz slug={SLUG} questions={toPublicQuestions(QUIZ)} />`. It fetches the lesson's answer key when the reader submits.
 
 Do not edit `components/ui/**` to restyle it; those files are vendored from shadcn. Compose them instead.

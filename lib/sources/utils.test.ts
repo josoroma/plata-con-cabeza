@@ -15,6 +15,7 @@ describe('reference links', () => {
       accessed: '2026-12-06',
     }
     expect(citeHref(source)).toBe('/fuentes/#bccr-tipo-cambio')
+    expect(citeHref(source, 'en')).toBe('/en/fuentes/#bccr-tipo-cambio')
     expect(termHref({ id: 'vela', term: 'Vela', definition: '…' })).toBe(
       '/glosario/#vela',
     )
@@ -33,5 +34,10 @@ describe('formatPublished', () => {
   it('writes partial dates in Costa Rican Spanish', () => {
     expect(formatPublished('2026-09')).toBe('setiembre de 2026')
     expect(formatPublished('2026')).toBe('2026')
+  })
+
+  it('writes them in English for the English edition', () => {
+    expect(formatPublished('2026-09', 'en')).toBe('September 2026')
+    expect(formatPublished('2026-12-06', 'en')).toBe('December 6, 2026')
   })
 })

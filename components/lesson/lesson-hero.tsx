@@ -5,11 +5,15 @@ import { Reveal } from '@/components/lesson/reveal'
 import { Badge } from '@/components/ui/badge'
 import type { LessonHeroProps } from '@/lib/course/types'
 
-export const LessonHero = ({ lesson, partLabel }: LessonHeroProps) => (
+export const LessonHero = ({
+  lesson,
+  partLabel,
+  lessonLabel,
+}: LessonHeroProps) => (
   <header className='pt-12 pb-12 sm:pt-16'>
     <Reveal trigger='load'>
       <p className='font-mono text-xs tracking-widest text-signal uppercase'>
-        {partLabel} · Lección {lesson.number}
+        {partLabel} · {lessonLabel} {lesson.number}
       </p>
       <h1 className='mt-3 max-w-[20ch] font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl'>
         {lesson.title}

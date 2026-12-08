@@ -1,17 +1,19 @@
 'use client'
 
 import { useSectionToc } from '@/hooks/use-section-toc'
+import { useUiText } from '@/hooks/use-ui-text'
 import type { SectionTocProps } from '@/lib/course/types'
 import { cn } from '@/lib/utils'
 
 /** "On this page" rail for wide screens. */
 export const SectionToc = ({ sections }: SectionTocProps) => {
   const { links } = useSectionToc(sections)
+  const text = useUiText()
 
   return (
     <aside className='sticky top-0 hidden h-svh w-52 shrink-0 overflow-y-auto py-16 xl:block'>
       <p className='mb-3 font-mono text-[11px] tracking-widest text-muted-foreground uppercase'>
-        En esta lección
+        {text.onThisPage}
       </p>
       <ul className='flex flex-col gap-1 border-l text-sm'>
         {links.map((link) => (

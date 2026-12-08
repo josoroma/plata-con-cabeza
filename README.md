@@ -12,7 +12,9 @@
 </p>
 
 <p align="center">
-  <a href="https://josoroma.github.io/plata-con-cabeza/"><strong>Open the course</strong></a>
+  <a href="https://josoroma.github.io/plata-con-cabeza/"><strong>Abrir el curso</strong></a>
+  ·
+  <a href="https://josoroma.github.io/plata-con-cabeza/en/"><strong>Open the English edition</strong></a>
   ·
   <a href="#the-seventeen-lessons">Lessons</a>
   ·
@@ -44,7 +46,7 @@
 
 People in Costa Rica earn in colones, often save in dollars, and have two ways into the markets: a local puesto de bolsa supervised by SUGEVAL, or a broker abroad that accepts Costa Rican residents. Costs, taxes, minimums, deposit protection and currency risk change with the route. The material that explains those trade-offs is scattered, often in English and rarely written with Costa Rica in mind.
 
-Plata con cabeza is a free course in Spanish, written for Costa Rica. Each lesson explains how an option works, what it costs and how people lose money with it, then hands the reader a lab to try it. It never says what to buy.
+Plata con cabeza is a free course written for Costa Rica. Spanish is the original and the default; an [English edition](https://josoroma.github.io/plata-con-cabeza/en/) translates every lesson, lab, quiz, glossary entry and source note, and keeps the Costa Rican setting. Each lesson explains how an option works, what it costs and how people lose money with it, then hands the reader a lab to try it. It never says what to buy.
 
 The last part goes past the basics of trading: the strategies with decades of evidence and what costs leave of them, how to test a rule without fooling yourself, and how to automate it with a bot or an AI agent while a person approves every order.
 
@@ -91,38 +93,39 @@ The last part goes past the basics of trading: the strategies with decades of ev
 
 ## The seventeen lessons
 
-| #   | Lección                             | What the reader practices                                                                                                                          |
-| --- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 01  | Antes de invertir                   | Emergency fund, inflation and purchasing power, colones against dollars, compound growth and the cost of waiting                                   |
-| 02  | Invertir desde Costa Rica           | Who supervises what, which deposits are guaranteed, what foreign brokers say about residents, taxes, wire fees, US estate tax                      |
-| 03  | Mercados e índices                  | How the S&P 500 and the Nasdaq-100 are built and weighted, their drawdowns, and how much the starting year matters                                 |
-| 04  | ETF: un mercado en un solo título   | Arbitrage, fee drag, US against Irish domicile, reading a fact sheet, world, developed and emerging-market funds                                   |
-| 05  | Bonos y renta fija                  | Price and yield, duration, the yield curve, credit ratings, inflation and after-tax returns                                                        |
-| 06  | Armar un portafolio                 | Stock and bond mix, correlation, rebalancing, currency exposure, costs and a written investment policy                                             |
-| 07  | Velas japonesas                     | Building candles, changing the timeframe, exploring and drilling patterns, and what the research found about them                                  |
-| 08  | Análisis técnico                    | Moving averages, support and resistance, RSI, trend drills and the overfitting trap                                                                |
-| 09  | Estrategias de trading              | Expectancy, trading costs, order types, strategy families and a written trading plan                                                               |
-| 10  | Gestión de riesgo                   | Position sizing, stops, the maths of recovery, losing streaks, leverage and liquidation, the Kelly criterion                                       |
-| 11  | Bitcoin y cripto                    | Supply, mining a block, keys and custody, price history, monthly buys, bitcoin in a 60/40 portfolio, rules in Costa Rica                           |
-| 12  | Simulador de trading                | Paper trading on replayed markets, with a journal, missions and a debrief after each session                                                       |
-| 13  | Tendencia y momentum                | Time-series and cross-sectional momentum, a century of trend evidence, channel breakouts, volatility targeting and momentum crashes                |
-| 14  | Reversión, pares y primas           | Short-term reversal and its costs, pairs that stop converging, carry between colones and dollars, factor premiums and the factor zoo               |
-| 15  | Probar una estrategia sin engañarse | Backtest metrics, the best of many tries, data traps, turnover costs, walk-forward and bootstrap tests, years of track record                      |
-| 16  | Bots de trading                     | The parts of a bot, the APIs open to Costa Rica residents, a runaway-bot simulator, API-key permissions, stops in a flash crash, scams             |
-| 17  | IA y agentes                        | What machine learning and language models showed after costs, look-ahead contamination, a Claude harness designer, prompt injection, running costs |
+| #   | Lección                             | Lesson                                      | What the reader practices                                                                                                                          |
+| --- | ----------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | Antes de invertir                   | Before you invest                           | Emergency fund, inflation and purchasing power, colones against dollars, compound growth and the cost of waiting                                   |
+| 02  | Invertir desde Costa Rica           | Investing from Costa Rica                   | Who supervises what, which deposits are guaranteed, what foreign brokers say about residents, taxes, wire fees, US estate tax                      |
+| 03  | Mercados e índices                  | Markets and indexes                         | How the S&P 500 and the Nasdaq-100 are built and weighted, their drawdowns, and how much the starting year matters                                 |
+| 04  | ETF: un mercado en un solo título   | ETFs: a whole market in one security        | Arbitrage, fee drag, US against Irish domicile, reading a fact sheet, world, developed and emerging-market funds                                   |
+| 05  | Bonos y renta fija                  | Bonds and fixed income                      | Price and yield, duration, the yield curve, credit ratings, inflation and after-tax returns                                                        |
+| 06  | Armar un portafolio                 | Building a portfolio                        | Stock and bond mix, correlation, rebalancing, currency exposure, costs and a written investment policy                                             |
+| 07  | Velas japonesas                     | Candlestick charts                          | Building candles, changing the timeframe, exploring and drilling patterns, and what the research found about them                                  |
+| 08  | Análisis técnico                    | Technical analysis                          | Moving averages, support and resistance, RSI, trend drills and the overfitting trap                                                                |
+| 09  | Estrategias de trading              | Trading strategies                          | Expectancy, trading costs, order types, strategy families and a written trading plan                                                               |
+| 10  | Gestión de riesgo                   | Risk management                             | Position sizing, stops, the maths of recovery, losing streaks, leverage and liquidation, the Kelly criterion                                       |
+| 11  | Bitcoin y cripto                    | Bitcoin and crypto                          | Supply, mining a block, keys and custody, price history, monthly buys, bitcoin in a 60/40 portfolio, rules in Costa Rica                           |
+| 12  | Simulador de trading                | Trading simulator                           | Paper trading on replayed markets, with a journal, missions and a debrief after each session                                                       |
+| 13  | Tendencia y momentum                | Trend and momentum                          | Time-series and cross-sectional momentum, a century of trend evidence, channel breakouts, volatility targeting and momentum crashes                |
+| 14  | Reversión, pares y primas           | Reversion, pairs and premiums               | Short-term reversal and its costs, pairs that stop converging, carry between colones and dollars, factor premiums and the factor zoo               |
+| 15  | Probar una estrategia sin engañarse | Testing a strategy without fooling yourself | Backtest metrics, the best of many tries, data traps, turnover costs, walk-forward and bootstrap tests, years of track record                      |
+| 16  | Bots de trading                     | Trading bots                                | The parts of a bot, the APIs open to Costa Rica residents, a runaway-bot simulator, API-key permissions, stops in a flash crash, scams             |
+| 17  | IA y agentes                        | AI and agents                               | What machine learning and language models showed after costs, look-ahead contamination, a Claude harness designer, prompt injection, running costs |
 
-Every lesson ends with key points and a short quiz whose explanations teach even when the answer was right. Two reference pages tie the course together: [Fuentes](https://josoroma.github.io/plata-con-cabeza/fuentes/) lists all 472 sources and [Glosario](https://josoroma.github.io/plata-con-cabeza/glosario/) defines 226 terms.
+Every lesson ends with key points and a short quiz whose explanations teach even when the answer was right. Two reference pages tie the course together: [Fuentes](https://josoroma.github.io/plata-con-cabeza/fuentes/) ([Sources](https://josoroma.github.io/plata-con-cabeza/en/fuentes/)) lists all 472 sources and [Glosario](https://josoroma.github.io/plata-con-cabeza/glosario/) ([Glossary](https://josoroma.github.io/plata-con-cabeza/en/glosario/)) defines 226 terms.
 
 ## How it works
 
-| Piece           | Design                                                                                                                                                                                                                                                        |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hosting         | Next.js App Router with `output: 'export'`. Every page is HTML built ahead of time and served by GitHub Pages, so there is no server to run.                                                                                                                  |
-| Bitcoin figures | The build reads the Coinbase spot price, the Ministerio de Hacienda dollar rate, mempool.space fees and the Blockchain.com block height into a JSON snapshot. A scheduled workflow rebuilds every six hours, and readers' browsers never call those services. |
-| Quizzes         | The page ships the questions with their options dealt in a seeded order. Each lesson's answers sit in a separate JSON file that the quiz fetches when the reader submits, then grades in the browser.                                                         |
-| Charts          | Example price series come from seeded generators, so the server and the browser draw the same candles. Real series are bundled with their source and as-of date.                                                                                              |
-| Privacy         | Progress, quiz scores and simulator settings stay in the browser's `localStorage`. No analytics, no cookies, no forms.                                                                                                                                        |
-| Sources         | Each real-world figure links to its entry on `/fuentes`, with publisher, publication date and the date it was read. Tax and regulatory statements also say when they were checked.                                                                            |
+| Piece           | Design                                                                                                                                                                                                                                                                                                                 |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hosting         | Next.js App Router with `output: 'export'`. Every page is HTML built ahead of time and served by GitHub Pages, so there is no server to run.                                                                                                                                                                           |
+| Languages       | Spanish lives at the root URLs and English under `/en/`, with the same slugs, section ids and quiz ids. Each edition has its own root layout, and the ES · EN switch in the sidebar opens the same page in the other language. Progress is shared, so a lesson finished in one edition shows as finished in the other. |
+| Bitcoin figures | The build reads the Coinbase spot price, the Ministerio de Hacienda dollar rate, mempool.space fees and the Blockchain.com block height into a JSON snapshot. A scheduled workflow rebuilds every six hours, and readers' browsers never call those services.                                                          |
+| Quizzes         | The page ships the questions with their options dealt in a seeded order. Each lesson's answers sit in a separate JSON file that the quiz fetches when the reader submits, then grades in the browser.                                                                                                                  |
+| Charts          | Example price series come from seeded generators, so the server and the browser draw the same candles. Real series are bundled with their source and as-of date.                                                                                                                                                       |
+| Privacy         | Progress, quiz scores and simulator settings stay in the browser's `localStorage`. No analytics, no cookies, no forms.                                                                                                                                                                                                 |
+| Sources         | Each real-world figure links to its entry on `/fuentes`, with publisher, publication date and the date it was read. Tax and regulatory statements also say when they were checked.                                                                                                                                     |
 
 **Stack:** Next.js 16 (App Router, Turbopack), React 19, TypeScript in strict mode, Tailwind CSS 4 with shadcn/ui on Base UI, Motion, Recharts, TradingView Lightweight Charts, Jotai, Zod 4, Vitest, ESLint and Prettier.
 
@@ -164,7 +167,7 @@ The repository carries the harness used to write the course, so a new lesson fol
 | Path                     | What it holds                                                                                                             |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
 | `CLAUDE.md`              | Project map, commands and the mistakes that are easy to make                                                              |
-| `.claude/rules/`         | Code style, architecture, lesson shape, Spanish writing and sourcing                                                      |
+| `.claude/rules/`         | Code style, architecture, lesson shape, Spanish and English writing, and sourcing                                         |
 | `.claude/skills/`        | `/add-lesson`, `/add-simulator`, `/refresh-facts`, `/review-copy`, `/check-conventions`, and the third-party `/humanizer` |
 | `.claude/agents/`        | `lesson-author`, `fact-checker`, `conventions-reviewer` and `copy-editor`                                                 |
 | `eslint/conventions.mjs` | Lint rules for file layout, component shape and naming, so the conventions hold without a reviewer                        |

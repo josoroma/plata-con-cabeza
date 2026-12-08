@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
   // The app lives inside another project's folder, so pin the root here
   // instead of letting Next pick the parent lockfile.
+  // Each edition (Spanish at the root, English under /en) has its own root
+  // layout, so the 404 page for unmatched URLs is app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   turbopack: {
     root: import.meta.dirname,
   },

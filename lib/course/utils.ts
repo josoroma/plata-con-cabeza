@@ -1,56 +1,73 @@
-import { LESSONS, PARTS, REFERENCE_LINKS } from '@/lib/course/constants'
+import { COURSE_BY_LOCALE } from '@/lib/course/constants'
 import type { Lesson, LessonSectionLink, NavPart } from '@/lib/course/types'
+import type { Locale } from '@/lib/i18n/types'
+import { localizePath } from '@/lib/i18n/utils'
 
-export const lessonHref = (slug: string) => `/${slug}`
+// Every helper takes the locale last and defaults to Spanish. Both editions
+// share slugs, so a lesson's English page is its Spanish path under /en.
 
-export const findLesson = (slug: string): Lesson => {
-  const lesson = LESSONS.find((item) => item.slug === slug)
-  if (!lesson) throw new Error(`No hay una lección con el slug "${slug}"`)
+export const lessonsFor = (locale: Locale = 'es') =>
+  COURSE_BY_LOCALE[locale].lessons
+
+export const lessonHref = (slug: string, locale: Locale = 'es') =>
+  localizePath(`/${slug}`, locale)
+
+export const findLesson = (slug: string, locale: Locale = 'es'): Lesson => {
+  const lesson = lessonsFor(locale).find((item) => item.slug === slug)
+  if (!lesson) throw new Error(`No lesson with slug "${slug}" (${locale})`)
   return lesson
 }
 
-export const findPart = (lesson: Lesson) => {
-  const part = PARTS.find((item) => item.id === lesson.part)
-  if (!part) throw new Error(`La lección "${lesson.slug}" no tiene parte`)
+export const findPart = (lesson: Lesson, locale: Locale = 'es') => {
+  const part = COURSE_BY_LOCALE[locale].parts.find(
+    (item) => item.id === lesson.part,
+  )
+  if (!part) throw new Error(`Lesson "${lesson.slug}" has no part`)
   return part
 }
 
-export const partLabel = (lesson: Lesson) => {
-  const part = findPart(lesson)
+export const partLabel = (lesson: Lesson, locale: Locale = 'es') => {
+  const part = findPart(lesson, locale)
   return `${part.label} · ${part.title}`
 }
 
-export const neighbours = (slug: string) => {
-  const index = LESSONS.findIndex((item) => item.slug === slug)
+export const neighbours = (slug: string, locale: Locale = 'es') => {
+  const lessons = lessonsFor(locale)
+  const index = lessons.findIndex((item) => item.slug === slug)
   return {
-    previous: index > 0 ? LESSONS[index - 1] : null,
-    next: index < LESSONS.length - 1 ? LESSONS[index + 1] : null,
+    previous: index > 0 ? lessons[index - 1] : null,
+    next: index < lessons.length - 1 ? lessons[index + 1] : null,
   }
 }
 
-export const lessonsOf = (partId: Lesson['part']) =>
-  LESSONS.filter((lesson) => lesson.part === partId)
+export const lessonsOf = (partId: Lesson['part'], locale: Locale = 'es') =>
+  lessonsFor(locale).filter((lesson) => lesson.part === partId)
 
 export const totalMinutes = () =>
-  LESSONS.reduce((sum, lesson) => sum + lesson.minutes, 0)
+  lessonsFor().reduce((sum, lesson) => sum + lesson.minutes, 0)
 
 /** The course map with what the sidebar needs to draw each row. */
-export const buildNav = (pathname: string, completed: string[]): NavPart[] =>
-  PARTS.map((part) => ({
+export const buildNav = (
+  pathname: string,
+  completed: string[],
+  locale: Locale = 'es',
+): NavPart[] =>
+  COURSE_BY_LOCALE[locale].parts.map((part) => ({
     ...part,
-    lessons: lessonsOf(part.id).map((lesson) => ({
+    lessons: lessonsOf(part.id, locale).map((lesson) => ({
       ...lesson,
-      href: lessonHref(lesson.slug),
-      isActive: pathname === lessonHref(lesson.slug),
+      href: lessonHref(lesson.slug, locale),
+      isActive: pathname === lessonHref(lesson.slug, locale),
       isDone: completed.includes(lesson.slug),
     })),
   }))
 
 export const progressOf = (completed: string[]) => {
-  const done = LESSONS.filter((lesson) =>
+  const lessons = lessonsFor()
+  const done = lessons.filter((lesson) =>
     completed.includes(lesson.slug),
   ).length
-  return { done, total: LESSONS.length, share: done / LESSONS.length }
+  return { done, total: lessons.length, share: done / lessons.length }
 }
 
 export const toggleSlug = (completed: string[], slug: string) =>
@@ -58,15 +75,17 @@ export const toggleSlug = (completed: string[], slug: string) =>
     ? completed.filter((item) => item !== slug)
     : [...completed, slug]
 
-export const buildReferences = (pathname: string) =>
-  REFERENCE_LINKS.map((link) => ({
+export const buildReferences = (pathname: string, locale: Locale = 'es') =>
+  COURSE_BY_LOCALE[locale].references.map((link) => ({
     ...link,
     isActive: pathname === link.href,
   }))
 
-export const progressLabel = (completed: string[]) => {
+export const progressLabel = (completed: string[], locale: Locale = 'es') => {
   const { done, total } = progressOf(completed)
-  return `${done} de ${total} lecciones completadas`
+  return locale === 'en'
+    ? `${done} of ${total} lessons completed`
+    : `${done} de ${total} lecciones completadas`
 }
 
 export const buildSectionLinks = (

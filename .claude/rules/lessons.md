@@ -6,16 +6,16 @@ paths:
 
 # Lessons
 
-`app/velas/` is the reference. A lesson is a route folder named by its Spanish slug.
+`app/(es)/velas/` is the reference, and `app/en/velas/` its reference translation. A lesson is a route folder named by its Spanish slug, in both editions.
 
 ## Registering
 
-Two entries, both required:
+Two entries per edition, all required:
 
-1. Add the lesson to `LESSONS` in `lib/course/constants.ts` (slug, number, part, title, summary, minutes, level). The sidebar, pager and home page course map read it.
-2. Add the route's `SOURCES`, `TERMS` and `QUIZ` to `PAGE_REFERENCES` in `lib/registry/constants.ts`, in course order. `/fuentes`, `/glosario` and the counts on the home page read it, and the build writes each lesson's quiz answer key from it. A citation chip or glossary link from a lesson that is missing here points at nothing, and its quiz cannot be graded.
+1. Add the lesson to `LESSONS` in `lib/course/constants.ts` (slug, number, part, title, summary, minutes, level), and its English title and summary to `LESSONS_EN`. The sidebar, pager and home page course map read them.
+2. Add the route's `SOURCES`, `TERMS` and `QUIZ` to `PAGE_REFERENCES` in `lib/registry/constants.ts`, in course order, and the English route's to `PAGE_REFERENCES_EN`. `/fuentes`, `/glosario` and the counts on the home page read them, and the build writes each lesson's quiz answer key from them. A citation chip or glossary link from a lesson that is missing here points at nothing, and its quiz cannot be graded.
 
-`lib/registry/utils.test.ts` fails when two pages define the same source or term id with different data, when a source has no dated absolute link, or when a lesson in `LESSONS` is not registered or has no answer key. The registry holds the quizzes with their answers, so only server code may import `lib/registry`.
+`lib/registry/utils.test.ts` fails, in either edition, when two pages define the same source or term id with different data, when a source has no dated absolute link, or when a lesson in `LESSONS` / `LESSONS_EN` is not registered or has no answer key. The registry holds the quizzes with their answers, so only server code may import `lib/registry`.
 
 ## `constants.ts`
 
@@ -90,7 +90,7 @@ The last section is always `repaso`: `<KeyPoints items={KEY_POINTS} />` then `<Q
 
 ## Interactive pieces
 
-- Wrap every chart, lab and table in `<FigureFrame kind='Laboratorio' title='…'>`. `kind` is the small label: `Laboratorio`, `Simulador`, `Gráfico`, `Comparación`, `Práctica`.
+- Wrap every chart, lab and table in `<FigureFrame kind='Laboratorio' title='…'>`. `kind` is the small label: `Laboratorio`, `Simulador`, `Gráfico`, `Comparación`, `Práctica` (in English: `Lab`, `Simulator`, `Chart`, `Comparison`, `Practice`).
 - Controls on top (`ControlGrid` of `SliderField`, or `ChoiceField`), the chart in the middle, `StatRow` with the headline numbers, and a `Reading` sentence that says what the numbers mean for the current settings.
 - The maths is a pure function in `utils.ts`, with a test when money is involved. The hook wires sliders to it. The component only renders.
 - Defaults should show something interesting before the reader touches anything.
@@ -101,9 +101,29 @@ The last section is always `repaso`: `<KeyPoints items={KEY_POINTS} />` then `<Q
 The site is a static export, so nothing grades on a server. The page sends the questions without answers, and the answers stay out of the page and the bundle until the reader submits:
 
 1. `review-section.tsx` (a server component) renders `<Quiz slug={SLUG} questions={toPublicQuestions(QUIZ)} />`.
-2. The build writes `/respuestas/<slug>.json` from the `quiz` in `PAGE_REFERENCES` (`app/respuestas/[archivo]/route.ts`).
+2. The build writes `/respuestas/<slug>.json` from the `quiz` in `PAGE_REFERENCES` (`app/respuestas/[archivo]/route.ts`), and `/en/respuestas/<slug>.json` from `PAGE_REFERENCES_EN` (`app/en/respuestas/[archivo]/route.ts`).
 3. On submit, `useQuiz` fetches that file, checks it with `AnswerKeySchema` and grades in the browser with `gradeSubmission`.
 
 Anyone who opens the answer-key URL can read it. That is fine for a self-test; do not reuse this design for anything that must stay secret.
 
 `QUIZ` is imported by server code only. Never import it in a file with `'use client'`.
+
+## English edition
+
+Spanish is the source text. The English route `app/en/<slug>/` translates it and holds only what has words in it; everything else is imported from the Spanish route, so the maths, the data and the reader's saved progress stay single.
+
+| File                                | In `app/en/<slug>/`                                                                                                                                                                          |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `page.tsx`                          | English `metadata`, and `<LessonLayout … locale='en'>`. Name the component `English<Name>Page`.                                                                                              |
+| `constants.ts`                      | `SLUG`, `SECTIONS` (same ids), `SOURCES`, `TERMS`, `KEY_POINTS`, `QUIZ`, and every constant with reader-facing text. A constant with no text is imported from `@/app/(es)/<slug>/constants`. |
+| `utils.ts`                          | Only functions that write text or read the English constants. Pure maths comes from `@/app/(es)/<slug>/utils`.                                                                               |
+| `hooks/`, `components/`             | An English copy of each hook or component that outputs text. A text-free piece (an SVG glyph, a layout wrapper) is imported from the Spanish route.                                          |
+| `types.ts`, `schema.ts`, `atoms.ts` | Not copied: import them from the Spanish route. Atoms are shared on purpose, so progress and simulator state carry across editions.                                                          |
+
+- Section ids, quiz question and option ids, term ids and source ids are the same in both editions. Only the text changes.
+- An id the code also shows (a `bias: 'alcista'` in a badge) stays Spanish as an id; add an English label map beside it (`BIAS_LABELS` in `app/en/velas`).
+- English code formats numbers with `lib/format-en/utils` (same function names, en-US output). `lib/format/utils` never appears under `app/en`.
+- Internal links take the `/en` prefix: `lessonHref(slug, 'en')`, `localizePath(path, 'en')`. Data fetched with `withBasePath('/api/…')` is shared by both editions.
+- Bundled data with text has English twins in `lib/data/constants.ts` (`ASSETS_EN`, `RETURN_SOURCES_EN`).
+- A term or source id used by more than one lesson has one English version, in `SHARED_TERMS_EN` (`lib/glossary/constants.ts`) or `SHARED_SOURCES_EN` (`lib/sources/constants.ts`), keyed by the id in UPPER_SNAKE. The English lesson references it (`VOLATILIDAD: SHARED_TERMS_EN.VOLATILIDAD`) so the English registry has one definition per id.
+- When Spanish copy changes a fact, a number, a date or a source, the English route changes with it in the same commit.

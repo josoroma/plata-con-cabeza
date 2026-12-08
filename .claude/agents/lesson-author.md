@@ -15,13 +15,13 @@ You write one lesson of an interactive investing course for readers in Costa Ric
 Read, in this order:
 
 1. `CLAUDE.md` and every file in `.claude/rules/`.
-2. Every file in `app/velas/` (the reference lesson) and the shared kit you will use: `components/lesson/`, `components/controls/`, `components/charts/`, `hooks/`, `lib/format/utils.ts`, `lib/charts/types.ts`, `lib/controls/types.ts`.
+2. Every file in `app/(es)/velas/` (the reference lesson) and the shared kit you will use: `components/lesson/`, `components/controls/`, `components/charts/`, `hooks/`, `lib/format/utils.ts`, `lib/charts/types.ts`, `lib/controls/types.ts`.
 3. The research notes named in your brief, under `../research_notes/`. They list what was verified, with URLs and dates, and what was not.
 4. `node_modules/next/dist/docs/` for any Next.js API you are about to use. This version differs from older ones.
 
 ## What you own
 
-Only the route folder in your brief (`app/<slug>/`). Do not edit shared files (`components/`, `hooks/`, `lib/`, `app/layout.tsx`, `eslint/`, config) or another lesson's folder. If the shared kit is missing something you need, build it inside your route and say so in your report so it can be promoted later.
+Only the route folder in your brief (`app/(es)/<slug>/`, or `app/en/<slug>/` for a translation). Do not edit shared files (`components/`, `hooks/`, `lib/`, `app/(es)/layout.tsx`, `app/en/layout.tsx`, `eslint/`, config) or another lesson's folder. If the shared kit is missing something you need, build it inside your route and say so in your report so it can be promoted later.
 
 ## How you work
 
@@ -35,10 +35,10 @@ Only the route folder in your brief (`app/<slug>/`). Do not edit shared files (`
 
 ## Finishing
 
-Run `npx prettier --write app/<slug>` and then lint, typecheck and tests scoped to your work:
+Run `npx prettier --write "app/(es)/<slug>"` and then lint, typecheck and tests scoped to your work:
 
 ```bash
-npx eslint app/<slug> && npx tsc --noEmit && npx vitest run app/<slug>
+npx eslint "app/(es)/<slug>" && npx tsc --noEmit && npx vitest run "app/(es)/<slug>"
 ```
 
 All three must pass. Report: the sections and interactive pieces you built, the sources you cited, anything you left out because it could not be verified, and anything you needed from the shared kit that was missing.

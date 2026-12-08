@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { useLocale } from '@/hooks/use-locale'
 import type { SliderDefinition, SliderValue } from '@/lib/controls/types'
 import { firstValue, initialValues } from '@/lib/controls/utils'
 import { formatValue } from '@/lib/format/utils'
@@ -12,6 +13,7 @@ export const useSliderFields = <Id extends string>(
   definitions: SliderDefinition<Id>[],
 ) => {
   const [values, setValues] = useState(() => initialValues(definitions))
+  const locale = useLocale()
 
   const fields = definitions.map((definition) => ({
     id: definition.id,
@@ -20,7 +22,7 @@ export const useSliderFields = <Id extends string>(
     max: definition.max,
     step: definition.step,
     value: values[definition.id],
-    display: formatValue(values[definition.id], definition.format),
+    display: formatValue(values[definition.id], definition.format, locale),
     onChange: (next: SliderValue) =>
       setValues((current) => ({
         ...current,

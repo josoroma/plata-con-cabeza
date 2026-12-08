@@ -5,15 +5,17 @@ import { HugeiconsIcon } from '@hugeicons/react'
 
 import { Button } from '@/components/ui/button'
 import { useThemeToggle } from '@/hooks/use-theme-toggle'
+import { useUiText } from '@/hooks/use-ui-text'
 
 export const ThemeToggle = () => {
   const { onToggle } = useThemeToggle()
+  const text = useUiText()
 
   return (
     <Button
       variant='outline'
       size='icon-sm'
-      aria-label='Cambiar entre tema claro y oscuro'
+      aria-label={text.switchTheme}
       onClick={onToggle}
     >
       <HugeiconsIcon

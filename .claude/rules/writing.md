@@ -4,9 +4,9 @@ paths:
   - 'lib/course/constants.ts'
 ---
 
-# Writing (Spanish copy)
+# Writing
 
-All reader-facing text is Spanish as written in Costa Rica. The patterns to avoid below adapt the 26 tells catalogued by the `humanizer` skill (blader/humanizer, MIT, installed in `.claude/skills/humanizer/`) to Spanish.
+The course is written in Spanish as written in Costa Rica, and translated into English under `app/en/`. Everything up to "English copy" applies to the Spanish text. The patterns to avoid below adapt the 26 tells catalogued by the `humanizer` skill (blader/humanizer, MIT, installed in `.claude/skills/humanizer/`) to Spanish.
 
 ## Voice
 
@@ -71,3 +71,18 @@ Chat leftovers
 1. Read it aloud. A sentence nobody would say gets rewritten.
 2. Check each pattern group above against the text.
 3. Confirm that no number, date, name or citation changed while editing.
+
+## English copy
+
+The English edition is a translation. It says what the Spanish says, in plain English, and changes nothing else.
+
+- Address the reader as "you". Same tone: an adult new to the subject, no hype, no slang.
+- Never change a number, date, ticker, name, citation or claim, and never add a fact, drop a caveat or soften a statement. Keep every `<Cite>` and `<Term>` where it was.
+- Keep the Costa Rican setting. Institutions, laws, products and local words stay as names (BCCR, SUGEVAL, Hacienda, la Caja, ROP, CDP, SINPE Móvil, aguinaldo, marchamo, puesto de bolsa). Gloss one in parentheses on its first use in a lesson when an English reader would not know it: "the aguinaldo (Costa Rica's mandatory year-end bonus)".
+- Where the Spanish gives an English finance term in parentheses, use the English term. Add the Spanish once only when the reader will meet it on a local platform: "limit order (orden límite on local platforms)".
+- Numbers typed by hand: comma thousands, point decimals (`₡1,250,000`, `$3.50`, `12.5%`), en dash for ranges (`5.63–6.34%`). "Mil millones" is a billion; the Spanish "billón" is a trillion.
+- Dates in full, US order: "December 6, 2026". "Al 6 de diciembre de 2026, …" becomes "As of December 6, 2026, …".
+- Sources: keep the original title of a document written in Spanish (a law, a regulator's page, Costa Rican press); use the English title when the page is in English. Translate `note` and the descriptive words of `publisher`.
+- British spelling (colour, favour, behaviour, centre, licence, annualised, cancelled), except in the titles of English documents, which keep their own. Dates stay in US order.
+- Headings in sentence case. No emoji, no exclamation marks.
+- The same patterns to avoid apply, in their English form: no "delve", "crucial", "landscape", "navigate", "robust", "seamless", "unlock", "it's worth noting", "in today's world"; no "not X, but Y" reflex; no em dash as a connector; no triplets by habit; no "you should buy" or "the best option is".

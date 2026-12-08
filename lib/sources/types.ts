@@ -1,3 +1,5 @@
+import type { Locale } from '@/lib/i18n/types'
+
 /** A reference the reader can check. Every figure in a lesson points to one. */
 export type Source = {
   /** Unique across the course; used as the anchor on /fuentes. */
@@ -21,4 +23,5 @@ export type CiteProps = {
 export type SourceListProps = {
   sources: Source[]
   title?: string
+  locale?: Locale
 }

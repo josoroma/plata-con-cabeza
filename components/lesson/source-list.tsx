@@ -1,11 +1,13 @@
 import { formatDate } from '@/lib/format/utils'
+import { uiText } from '@/lib/i18n/utils'
 import type { SourceListProps } from '@/lib/sources/types'
 import { formatPublished, titleStop } from '@/lib/sources/utils'
 
 /** The references behind a lesson, with publication and consultation dates. */
 export const SourceList = ({
   sources,
-  title = 'Fuentes de esta lección',
+  locale = 'es',
+  title = uiText(locale).sourcesTitle,
 }: SourceListProps) => (
   <section
     aria-label={title}
@@ -31,8 +33,9 @@ export const SourceList = ({
           </a>
           <span className='text-muted-foreground'>
             {titleStop(source.title)} {source.publisher},{' '}
-            {formatPublished(source.published)}. Consultado el{' '}
-            {formatDate(source.accessed)}.{source.note ? ` ${source.note}` : ''}
+            {formatPublished(source.published, locale)}.{' '}
+            {uiText(locale).accessed} {formatDate(source.accessed, locale)}.
+            {source.note ? ` ${source.note}` : ''}
           </span>
         </li>
       ))}

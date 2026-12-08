@@ -4,14 +4,16 @@ import { FigureFrame } from '@/components/lesson/figure-frame'
 import { QuizQuestion } from '@/components/quiz/quiz-question'
 import { Button } from '@/components/ui/button'
 import { useQuiz } from '@/hooks/use-quiz'
+import { useUiText } from '@/hooks/use-ui-text'
 import type { QuizProps } from '@/lib/quiz/types'
 
 /** A short self-test, graded against the lesson's answer key on submit. */
 export const Quiz = ({ slug, questions }: QuizProps) => {
   const quiz = useQuiz({ slug, questions })
+  const text = useUiText()
 
   return (
-    <FigureFrame kind='Prueba' title='Compruebe lo que aprendió'>
+    <FigureFrame kind={text.quizKind} title={text.quizTitle}>
       {quiz.items.map((item) => (
         <QuizQuestion
           key={item.id}
@@ -27,11 +29,11 @@ export const Quiz = ({ slug, questions }: QuizProps) => {
       >
         {quiz.isGraded ? (
           <Button variant='outline' onClick={quiz.onReset}>
-            Intentar de nuevo
+            {text.quizRetry}
           </Button>
         ) : (
           <Button disabled={!quiz.canSubmit} onClick={quiz.onSubmit}>
-            {quiz.isPending ? 'Corrigiendo…' : 'Corregir'}
+            {quiz.isPending ? text.quizGrading : text.quizSubmit}
           </Button>
         )}
         {quiz.isGraded && (

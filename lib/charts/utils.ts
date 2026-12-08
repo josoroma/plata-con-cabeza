@@ -14,6 +14,7 @@ import type {
   LevelKeyItem,
 } from '@/lib/charts/types'
 import { formatPrice } from '@/lib/format/utils'
+import type { Locale } from '@/lib/i18n/types'
 import type { Scenario } from '@/lib/market/types'
 
 const LINE_SWATCH: Record<ChartTone, string> = {
@@ -36,13 +37,16 @@ export const frameMaxWidth = (scenario: Scenario) =>
   scenario.bars.length * MAX_BAR_WIDTH + PRICE_AXIS_WIDTH
 
 /** Named price levels, listed under the chart when it is too narrow to label them. */
-export const buildLevelKey = (scenario: Scenario): LevelKeyItem[] =>
+export const buildLevelKey = (
+  scenario: Scenario,
+  locale: Locale = 'es',
+): LevelKeyItem[] =>
   (scenario.levels ?? [])
     .filter((level) => level.label)
     .map((level) => ({
       id: `${level.label}-${level.price}`,
       label: level.label ?? '',
-      price: formatPrice(level.price),
+      price: formatPrice(level.price, locale),
       swatch: LEVEL_SWATCH[level.tone ?? 'neutral'],
     }))
 

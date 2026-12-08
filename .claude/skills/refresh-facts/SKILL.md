@@ -13,7 +13,7 @@ Read `.claude/rules/sources.md` first.
 
 ## 1. Inventory
 
-For each lesson in scope, list every entry of `SOURCES` in `app/<slug>/constants.ts` and the sentences, constants and table cells that depend on it. Search for date phrases too ("Al 6 de diciembre de 2026", "en 2026") since they mark facts that expire.
+For each lesson in scope, list every entry of `SOURCES` in `app/(es)/<slug>/constants.ts` and `app/en/<slug>/constants.ts` (plus `SHARED_SOURCES_EN` for shared ids) and the sentences, constants and table cells that depend on it. Search for date phrases too ("Al 6 de diciembre de 2026", "en 2026") since they mark facts that expire.
 
 Sort by how fast the fact goes stale:
 
@@ -39,7 +39,7 @@ Do not add a URL you did not open. Do not round or "tidy" a figure the source st
 
 ## 3. Update
 
-- Edit `constants.ts` values and sources; fix the prose that quotes them.
+- Edit `constants.ts` values and sources; fix the prose that quotes them. Make the same change in the English route, `SHARED_SOURCES_EN` when the id is shared, so both editions state the same figure.
 - Update the date phrases in the text to the day of the check.
 - Set `COURSE_REVIEWED` in `lib/course/constants.ts` when the whole course was reviewed.
 - If a change alters a lesson's conclusion (a bill passed, a broker stopped accepting Costa Rican residents), rewrite the affected section instead of patching the number.

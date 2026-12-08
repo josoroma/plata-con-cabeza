@@ -1,8 +1,9 @@
 import { useSetAtom } from 'jotai'
 import { useState, useTransition } from 'react'
 
+import { useLocale } from '@/hooks/use-locale'
 import { quizScoresAtom } from '@/lib/course/atoms'
-import { QUIZ_ERROR } from '@/lib/quiz/constants'
+import { uiText } from '@/lib/i18n/utils'
 import { AnswerKeySchema } from '@/lib/quiz/schema'
 import type { QuizProps, QuizResult } from '@/lib/quiz/types'
 import {
@@ -27,6 +28,7 @@ export const useQuiz = ({ slug, questions }: QuizProps) => {
   const [error, setError] = useState('')
   const [isPending, startTransition] = useTransition()
   const setScores = useSetAtom(quizScoresAtom)
+  const locale = useLocale()
 
   const onSelect = (questionId: string, optionId: string) =>
     setAnswers((current) => ({ ...current, [questionId]: optionId }))
@@ -34,7 +36,7 @@ export const useQuiz = ({ slug, questions }: QuizProps) => {
   const onSubmit = () =>
     startTransition(async () => {
       try {
-        const response = await fetch(withBasePath(answerKeyPath(slug)))
+        const response = await fetch(withBasePath(answerKeyPath(slug, locale)))
         if (!response.ok) throw new Error(`Answer key: ${response.status}`)
         const key = AnswerKeySchema.parse(await response.json())
         const graded = gradeSubmission(key.answers, { answers })
@@ -42,7 +44,7 @@ export const useQuiz = ({ slug, questions }: QuizProps) => {
         setResult(graded)
         setScores((current) => keepBestScore(current, slug, graded))
       } catch {
-        setError(QUIZ_ERROR)
+        setError(uiText(locale).quizError)
       }
     })
 
@@ -57,8 +59,8 @@ export const useQuiz = ({ slug, questions }: QuizProps) => {
     canSubmit: isComplete(questions, answers) && !isPending,
     isPending,
     isGraded: result !== null,
-    scoreLabel: result ? scoreLabel(result) : '',
-    scoreMessage: result ? scoreMessage(result) : '',
+    scoreLabel: result ? scoreLabel(result, locale) : '',
+    scoreMessage: result ? scoreMessage(result, locale) : '',
     error,
     onSubmit,
     onReset,

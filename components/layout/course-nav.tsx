@@ -9,10 +9,10 @@ import type { CourseNavProps } from '@/lib/course/types'
 import { cn } from '@/lib/utils'
 
 export const CourseNav = ({ onNavigate }: CourseNavProps) => {
-  const { parts, references } = useCourseNav()
+  const { parts, references, text } = useCourseNav()
 
   return (
-    <nav aria-label='Lecciones del curso' className='flex flex-col gap-6'>
+    <nav aria-label={text.courseLessons} className='flex flex-col gap-6'>
       {parts.map((part) => (
         <div key={part.id}>
           <p className='mb-2 px-3 font-mono text-[11px] tracking-widest text-muted-foreground uppercase'>
@@ -44,7 +44,7 @@ export const CourseNav = ({ onNavigate }: CourseNavProps) => {
                     <HugeiconsIcon
                       icon={Tick02Icon}
                       strokeWidth={2.5}
-                      aria-label='Lección completada'
+                      aria-label={text.lessonDone}
                       className='size-3.5 shrink-0 self-center text-bull'
                     />
                   )}
@@ -56,7 +56,7 @@ export const CourseNav = ({ onNavigate }: CourseNavProps) => {
       ))}
       <div>
         <p className='mb-2 px-3 font-mono text-[11px] tracking-widest text-muted-foreground uppercase'>
-          Referencia
+          {text.reference}
         </p>
         <ul className='flex flex-col gap-0.5'>
           {references.map((reference) => (

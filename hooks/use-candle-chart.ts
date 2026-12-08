@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { useLocale } from '@/hooks/use-locale'
 import { usePaletteKey } from '@/hooks/use-palette-key'
 import { mountCandleChart } from '@/lib/charts/candle-chart'
 import {
@@ -26,6 +27,7 @@ export const useCandleChart = ({
   const [isNear, setIsNear] = useState(false)
   const [isCompact, setIsCompact] = useState(false)
   const paletteKey = usePaletteKey()
+  const locale = useLocale()
 
   useEffect(() => {
     const frame = frameRef.current
@@ -54,11 +56,12 @@ export const useCandleChart = ({
       height,
       showTime,
       compact: isCompact,
+      locale,
       onReadout: (text) => {
         if (readoutRef.current) readoutRef.current.textContent = text
       },
     })
-  }, [isNear, scenario, kind, height, showTime, isCompact, paletteKey])
+  }, [isNear, scenario, kind, height, showTime, isCompact, paletteKey, locale])
 
   return {
     frameRef,
@@ -66,6 +69,6 @@ export const useCandleChart = ({
     readoutRef,
     frameStyle: { height: frameHeight(scenario, height, showTime) },
     wrapStyle: { maxWidth: frameMaxWidth(scenario) },
-    levelKey: isCompact ? buildLevelKey(scenario) : [],
+    levelKey: isCompact ? buildLevelKey(scenario, locale) : [],
   }
 }

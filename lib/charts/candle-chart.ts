@@ -27,6 +27,8 @@ import type {
   Rgb,
 } from '@/lib/charts/types'
 import { formatPrice } from '@/lib/format/utils'
+import type { Locale } from '@/lib/i18n/types'
+import { uiText } from '@/lib/i18n/utils'
 import type { Line } from '@/lib/market/types'
 
 const toTime = (index: number) =>
@@ -35,12 +37,14 @@ const toTime = (index: number) =>
 const toSession = (time: Time) =>
   Math.round(((time as number) - SESSION_EPOCH) / SECONDS_PER_DAY) + 1
 
-// Price labels in es-CR (decimal comma). Volume keeps its own compact format.
-const PRICE_FORMAT = {
-  type: 'custom',
-  formatter: formatPrice,
-  minMove: 0.01,
-} as const
+// Price labels in the reader's locale (decimal comma in Spanish). Volume
+// keeps its own compact format.
+const priceFormat = (locale: Locale) =>
+  ({
+    type: 'custom',
+    formatter: (price: number) => formatPrice(price, locale),
+    minMove: 0.01,
+  }) as const
 
 const toneColor = (palette: Palette, tone: ChartTone | undefined): Rgb => {
   if (tone === 'bull') return palette.bull
@@ -57,9 +61,18 @@ const toneColor = (palette: Palette, tone: ChartTone | undefined): Rgb => {
  */
 export const mountCandleChart = (
   host: HTMLElement,
-  { scenario, kind, height, showTime, compact, onReadout }: CandleChartOptions,
+  {
+    scenario,
+    kind,
+    height,
+    showTime,
+    compact,
+    locale,
+    onReadout,
+  }: CandleChartOptions,
 ) => {
   const palette = readPalette()
+  const text = uiText(locale)
   const { bars } = scenario
   const dim = (color: Rgb) => toCss(mixRgb(color, palette.card, 0.55))
   const isFocused = (index: number) =>
@@ -113,7 +126,7 @@ export const mountCandleChart = (
     const series = chart.addSeries(LineSeries, {
       color: toCss(palette.signal),
       lineWidth: 2,
-      priceFormat: PRICE_FORMAT,
+      priceFormat: priceFormat(locale),
       priceLineVisible: false,
       lastValueVisible: false,
     })
@@ -123,7 +136,7 @@ export const mountCandleChart = (
     main = series
   } else {
     const series = chart.addSeries(CandlestickSeries, {
-      priceFormat: PRICE_FORMAT,
+      priceFormat: priceFormat(locale),
       upColor: toCss(palette.upFill),
       downColor: toCss(palette.downFill),
       borderUpColor: toCss(palette.upLine),
@@ -163,7 +176,7 @@ export const mountCandleChart = (
         color: toCss(toneColor(palette, line.tone)),
         lineWidth: line.width ?? 1,
         lineStyle: line.dashed ? LineStyle.Dashed : LineStyle.Solid,
-        priceFormat: PRICE_FORMAT,
+        priceFormat: priceFormat(locale),
         priceLineVisible: false,
         lastValueVisible: false,
         crosshairMarkerVisible: false,
@@ -251,7 +264,7 @@ export const mountCandleChart = (
       const histogram = chart.addSeries(
         HistogramSeries,
         {
-          priceFormat: PRICE_FORMAT,
+          priceFormat: priceFormat(locale),
           priceLineVisible: false,
           lastValueVisible: false,
         },
@@ -299,7 +312,14 @@ export const mountCandleChart = (
       param.time && param.point ? bars[toSession(param.time) - 1] : undefined
     onReadout(
       bar
-        ? `A ${formatPrice(bar.o)}  Máx ${formatPrice(bar.h)}  Mín ${formatPrice(bar.l)}  C ${formatPrice(bar.c)}`
+        ? [
+            [text.readoutOpen, bar.o],
+            [text.readoutHigh, bar.h],
+            [text.readoutLow, bar.l],
+            [text.readoutClose, bar.c],
+          ]
+            .map(([label, price]) => `${label} ${formatPrice(+price, locale)}`)
+            .join('  ')
         : '',
     )
   })

@@ -56,6 +56,59 @@ export const ASSETS: AssetInfo[] = [
   },
 ]
 
+/** ASSETS for the English edition: same keys and colours, English text. */
+export const ASSETS_EN: AssetInfo[] = [
+  {
+    key: 'sp500',
+    label: 'S&P 500',
+    holds: 'About 500 large US companies',
+    basis: 'Total return, dividends reinvested',
+    color: 'signal',
+  },
+  {
+    key: 'nasdaq100',
+    label: 'Nasdaq-100',
+    holds: 'The 100 largest non-financial companies on the Nasdaq',
+    basis: 'Price only, no dividends',
+    color: 'alt',
+  },
+  {
+    key: 'world',
+    label: 'MSCI World',
+    holds: 'Large and mid-sized companies in 23 developed countries',
+    basis: 'Gross total return',
+    color: 'bull',
+  },
+  {
+    key: 'eafe',
+    label: 'MSCI EAFE',
+    holds: 'Developed countries excluding the US and Canada',
+    basis: 'Gross total return',
+    color: 'fg',
+  },
+  {
+    key: 'em',
+    label: 'MSCI Emerging Markets',
+    holds: 'Large and mid-sized companies in emerging markets',
+    basis: 'Gross total return',
+    color: 'bear',
+  },
+  {
+    key: 'usAgg',
+    label: 'US bonds',
+    holds: 'Investment-grade dollar bonds (Bloomberg US Aggregate)',
+    basis: 'Total return',
+    color: 'muted',
+  },
+  {
+    key: 'tbill',
+    label: 'Treasury bills',
+    holds: 'Three-month US Treasury bills',
+    basis: 'Average rate for the year',
+    color: 'btc',
+  },
+]
+
 /**
  * Calendar-year returns in US dollars, in percent. Values as published by
  * the sources in RETURN_SOURCES; nothing is interpolated.
@@ -530,5 +583,43 @@ export const RETURN_SOURCES = {
     published: '2026-11',
     accessed: '2026-12-06',
     note: 'Inflación de Estados Unidos calculada de diciembre a diciembre.',
+  },
+} satisfies Record<string, Source>
+
+/** RETURN_SOURCES for the English edition: same ids, links and dates. */
+export const RETURN_SOURCES_EN = {
+  SP500_TR: {
+    ...RETURN_SOURCES.SP500_TR,
+    title: 'S&P 500: total return by calendar year',
+    publisher: 'Wikipedia, with data from S&P Dow Jones Indices',
+    note: 'Official series with dividends reinvested, 1990 to 2025. Matches the Novel Investor table.',
+  },
+  NASDAQ100_PRICE: {
+    ...RETURN_SOURCES.NASDAQ100_PRICE,
+    title: 'Nasdaq-100: closing level of each year',
+    publisher: 'Wikipedia, with data from Yahoo Finance',
+    note: 'Change in the year-end closing level. Dividends not included.',
+  },
+  MSCI_WORLD: {
+    ...RETURN_SOURCES.MSCI_WORLD,
+    title: 'MSCI World Index (USD): index factsheet',
+    note: 'Gross return. From 1990 to 2011 the series comes from the Wikipedia table on the index; from 2012 on it matches the factsheet.',
+  },
+  MSCI_ACWI: {
+    ...RETURN_SOURCES.MSCI_ACWI,
+    title: 'MSCI ACWI Index (USD): index factsheet',
+    note: 'Source of the emerging-market returns from 2012 to 2025.',
+  },
+  NOVEL_INVESTOR: {
+    ...RETURN_SOURCES.NOVEL_INVESTOR,
+    note: 'MSCI EAFE, MSCI Emerging Markets from 1990 to 2011, and Bloomberg US Aggregate.',
+  },
+  DAMODARAN: {
+    ...RETURN_SOURCES.DAMODARAN,
+    note: 'Average annual rate on three-month Treasury bills.',
+  },
+  FRED_CPI: {
+    ...RETURN_SOURCES.FRED_CPI,
+    note: 'US inflation measured December to December.',
   },
 } satisfies Record<string, Source>
